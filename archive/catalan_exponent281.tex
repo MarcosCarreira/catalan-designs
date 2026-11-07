@@ -17,7 +17,7 @@
 \setlength{\emergencystretch}{3em}
 \DeclareMathOperator{\capop}{cap}
 
-\title{An irrationality exponent below 281 for Catalan's constant}
+\title{A column field for Litsey's bound on the irrationality exponent of Catalan's constant}
 \author{Marcos Costa Santos Carreira}
 \date{7 November 2026}
 
@@ -30,7 +30,7 @@ S.~Litsey's computer-assisted proof bounds the irrationality exponent of Catalan
 
 \section{Result and scope}
 
-Let $G=\sum_{j\ge0}(-1)^j(2j+1)^{-2}$ be Catalan's constant. OpenAI proved that $G$ is irrational \cite{OpenAI2026}, and Litsey turned the construction into an irrationality measure; his repository at commit \texttt{65cfcc2} \cite{Litsey} proves $\mu(G)\le295$ for the design $(58,9,3,5,3)$ with Davis' quadrature nodes \cite{Davis}. Our earlier note \cite{Carreira} extended OpenAI's construction to general designs. Litsey's constant is $\rho=58c_2+W_0$ with $c_2=3.596893$ and $W_0=87.23$, and his payment condition gives $295$.
+Let $G=\sum_{j\ge0}(-1)^j(2j+1)^{-2}$ be Catalan's constant. OpenAI proved that $G$ is irrational \cite{OpenAI2026}, and Litsey turned the construction into an irrationality measure; his repository at commit \texttt{65cfcc2} \cite{Litsey} proves $\mu(G)\le295$ for the design $(58,9,3,5,3)$ with Davis' quadrature nodes \cite{Davis}. Our earlier paper \cite{Carreira} extended OpenAI's construction to general designs. Litsey's constant is $\rho=58c_2+W_0$ with $c_2=3.596893$ and $W_0=87.23$, and his payment condition gives $295$.
 
 \begin{theorem}[computer-assisted]\label{thm:main}
 Under the hypotheses certified in Litsey's repository at commit \texttt{65cfcc2} (listed in Section~\ref{sec:framework}), the bound of Section~\ref{sec:assembly} holds with $c_2'=3883273/10^6$ and $W'=56.21$. Hence $\rho'=58c_2'+W'=281.439834$ and $\mu(G)\le280.59$.
@@ -43,7 +43,7 @@ The changes with respect to Litsey's proof are:
 \item trial sequences and reference measures that depend on the fraction $\alpha$ of prescribed columns, as convex combinations of finitely many fitted ones (Lemma~\ref{lem:convex});
 \item the certification of the three cases of his final theorem at the new slope (Sections~\ref{sec:cases}--\ref{sec:near}) and of his alternative on near-extremal configurations with our trial (Proposition~\ref{prop:alt}).
 \end{enumerate}
-Litsey's Lean formalization does not cover these changes. The new inequalities are certified by the scripts of Section~\ref{sec:cert}, in exact rational and interval arithmetic for the first and the large case and for the alternative, and in double precision with explicit error bounds for the column weight and for the caps of the row-determinant case. Nothing in this note is formalized.
+Litsey's Lean formalization does not cover these changes. The new inequalities are certified by the scripts of Section~\ref{sec:cert}, in exact rational and interval arithmetic for the first and the large case and for the alternative, and in double precision with explicit error bounds for the column weight and for the caps of the row-determinant case. Nothing in this paper is formalized.
 
 \section{Litsey's framework}\label{sec:framework}
 
@@ -294,10 +294,10 @@ The scripts and results are in the deposit (see Data availability).
 \end{itemize}
 
 \section*{Data availability}
-The scripts, the trial data, the fitted reference pairs, the result files and the run logs are deposited together with this note on Zenodo (folder \texttt{certification}) and are in the repository \url{https://github.com/MarcosCarreira/catalan-designs} (folder \texttt{exponent281}). Litsey's repository is not redistributed; the scripts read the files they need, as text, from the archive of his repository at the commit above.
+The scripts, the trial data, the fitted reference pairs, the result files and the run logs are deposited together with this paper on Zenodo (folder \texttt{certification}) and are in the repository \url{https://github.com/MarcosCarreira/catalan-designs} (folder \texttt{exponent281}). Litsey's repository is not redistributed; the scripts read the files they need, as text, from the archive of his repository at the commit above.
 
 \section*{Acknowledgement}
-The method, the framework and all certified ingredients not described above are S.~Litsey's \cite{Litsey}, building on OpenAI's proof \cite{OpenAI2026} and on C.~Davis' quadrature nodes \cite{Davis}. This note was prepared with the assistance of an AI system (Claude, Anthropic), which wrote the scripts, carried out the exploratory computations and drafted the text under the author's direction; the certification runs were made by the author.
+The method, the framework and all certified ingredients not described above are S.~Litsey's \cite{Litsey}, building on OpenAI's proof \cite{OpenAI2026} and on C.~Davis' quadrature nodes \cite{Davis}. This paper was prepared with the assistance of an AI system (Claude, Anthropic), which wrote the scripts, carried out the exploratory computations and drafted the text under the author's direction; the certification runs were made by the author.
 
 \begin{thebibliography}{9}
 \bibitem{Litsey} S.~Litsey, \emph{An irrationality measure for Catalan's constant}, paper and Lean formalization, \url{https://github.com/slitsey/catalan-irrationality-measure}, commit \texttt{65cfcc216b2fd8a6c52f84a8ea41fb654b11eddb} (November 2026).
@@ -307,5 +307,5 @@ The method, the framework and all certified ingredients not described above are 
 \bibitem{Carreira} M.~C.~S.~Carreira, \emph{General designs and an irrationality exponent for Catalan's constant}, Zenodo, doi:10.5281/zenodo.23326324 (2026).
 \end{thebibliography}
 
-\noindent\small This note is distributed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+\noindent\small This paper is distributed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
 \end{document}

@@ -1,7 +1,7 @@
-# exponent281: certification for the note *An irrationality exponent below 281 for Catalan's constant*
+# exponent281: certification for Section 7 of *General designs and an irrationality exponent for Catalan's constant*
 
-Scripts, trial data, fitted reference pairs, result files and run logs for `paper/catalan_exponent281.pdf`
-(7 November 2026).
+Scripts, trial data, fitted reference pairs, result files and run logs for Section 7 and Appendix E of
+`paper/catalan_design_extension_v3.pdf` (version 3, 7 November 2026).
 
 The scripts read S. Litsey's repository as text from its zip archive at commit
 65cfcc216b2fd8a6c52f84a8ea41fb654b11eddb, which is not copied here. Download
@@ -12,13 +12,13 @@ Clarabel solver) only for the fits. All scripts use one core.
 
 ## Certification (run in this order; none takes arguments)
 
-| Script | Statement in the note | Run time of the logged run |
+| Script | Statement in the paper | Run time of the logged run |
 |---|---|---|
-| `certify_w58.py` | column weight with Davis' nodes, sup_y (w(y) + 58 (1-y) log(100/73)) <= 56.21 (Proposition 4.2) | 30 s |
-| `ri_refit.py` | the 13 reference pairs of the row-determinant case (Section 7, "Anchors"); writes `ri_refit_t0.73_g4.json` | 15 min |
-| `certify_all295.py` | covers of the 36 fields of the first and the large case (Proposition 6.1, Table 1); ends with `certify_check295.py` | 12 min |
-| `ri_cert7.py` | caps and intercepts at the 13 reference pairs and the slope of the row-determinant case (Proposition 7.2, Table 2) | 69 min |
-| `certify_check295.py` | slopes of the three cases, Litsey's alternative with our trial (Proposition 7.3), Litsey's condition PayW' (Section 8); gates G0-G6 | 1 min |
+| `certify_w58.py` | column weight with Davis' nodes, sup_y (w(y) + 58 (1-y) log(100/73)) <= 56.21 (Proposition 54) | 30 s |
+| `ri_refit.py` | the 13 reference pairs of the row-determinant case (Section 7.6); writes `ri_refit_t0.73_g4.json` | 15 min |
+| `certify_all295.py` | covers of the 36 fields of the first and the large case (Proposition 57, Table 4); ends with `certify_check295.py` | 12 min |
+| `ri_cert7.py` | caps and intercepts at the 13 reference pairs and the slope of the row-determinant case (Proposition 59, Table 5) | 69 min |
+| `certify_check295.py` | slopes of the three cases, Litsey's alternative with our trial (Proposition 60), Litsey's condition PayW' (Section 7.7); gates G0-G6 | 1 min |
 
 The last line of `certify_check295.py` must read `GATE_FAILS = 0`; it prints `mu(G) <= 280.59`.
 
@@ -41,7 +41,7 @@ targets), `fake_results295.py` (dry run with the floating-point maxima as caps),
 column fields: Taylor bounds with explicit second-derivative bounds, quasi-convex bounds for near cells, explicit
 error budgets in double precision), `litsrc.py`, `litdata.py`, `qpbase.py`.
 
-## Logs and results of the runs cited in the note
+## Logs and results of the runs cited in the paper
 
 `certify_w58.log`, `certify_w58_results.json`; `ri_refit.log`, `ri_refit_t0.73_g4.json`; `certify_all295.log`,
 `certify_results295.json`; `ri_cert7.log`, `ri_cert7_results.json` (7 November 2026, on the author's machine);

@@ -2,18 +2,17 @@
 
 Marcos Costa Santos Carreira, October-November 2026.
 
-This repository holds the note *General designs and an irrationality exponent for Catalan's constant*
-(`paper/catalan_design_extension_v2`, revised 21 October 2026; the first version, of 9 October 2026, is
-`paper/catalan_design_extension`), its companion note *Determinant constructions for the Dirichlet beta value
-at four* (`paper/beta4_determinants`), the note *An irrationality exponent below 281 for Catalan's constant*
-(`paper/catalan_exponent281`, 7 November 2026), the scripts and run logs behind every computed statement in them, and the
-verification report on the preprint they build on.
+This repository holds the paper *General designs and an irrationality exponent for Catalan's constant*
+(`paper/catalan_design_extension_v3`, revised 7 November 2026; version 2, of 21 October 2026, is
+`paper/catalan_design_extension_v2`, and version 1, of 9 October 2026, is `paper/catalan_design_extension`), its
+companion note *Determinant constructions for the Dirichlet beta value at four* (`paper/beta4_determinants`), the
+scripts and run logs behind every computed statement in them, and the verification report on the preprint they
+build on.
 
 Archived on Zenodo (the first DOI of each line resolves to the latest version):
 
-- *General designs and an irrationality exponent for Catalan's constant*: doi:10.5281/zenodo.23326324 (v1: 10.5281/zenodo.23326325; v2: 10.5281/zenodo.23532239)
+- *General designs and an irrationality exponent for Catalan's constant*: doi:10.5281/zenodo.23326324 (v1: 10.5281/zenodo.23326325; v2: 10.5281/zenodo.23532239; v3: 10.5281/zenodo.24042950)
 - *Determinant constructions for the Dirichlet beta value at four*: doi:10.5281/zenodo.23326646 (v1: 10.5281/zenodo.23326647)
-- *An irrationality exponent below 281 for Catalan's constant*: doi to be added
 
 The preprint is OpenAI, *Catalan's constant is irrational*, 24 September 2026:
 <https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf>.
@@ -48,19 +47,22 @@ which replaces n0 by n0/2 in the exponent; Section 5 (the design (36, 6, 2, 3, 2
 Appendices A and B); Observation 19 (design search with the exponent as objective); Theorem 41 (previously
 Theorem 35, mu(G) < 2 715) now gives 2 294. The numbering after Section 4 has shifted by one section.
 
-## Contents of the note on the exponent 280.59
+## Changes in version 3 (7 November 2026)
 
-S. Litsey (github.com/slitsey/catalan-irrationality-measure, commit 65cfcc2) proved mu(G) <= 295. In his proof every
+A new Section 7. S. Litsey (github.com/slitsey/catalan-irrationality-measure, commit 65cfcc2) proved mu(G) <= 295. In his proof every
 column replaced by a prescribed point carries a binomial factor from an entrywise bound of a generalized
-Vandermonde determinant. The note replaces it by a bound from the dual Cauchy identity that depends on the free
+Vandermonde determinant. The paper replaces it by a bound from the dual Cauchy identity that depends on the free
 points and enters the energy method as the column field alpha log(1 + tau s), tau = 73/100. The trial sequences of
 the energy method and the reference measures of Litsey's bound for the row determinant are re-fitted to this field
 and depend on the fraction alpha of prescribed columns (convex combinations of finitely many fitted ones); his
 alternative on near-extremal configurations is checked with the new trial; the column weight with Davis' nodes is
-certified, sup <= 56.21. Result: mu(G) <= 280.59 (Theorem 1.1). The proof is computer-assisted (exact rational and
+certified, sup <= 56.21. Result: mu(G) <= 280.59 (Theorem 50). The proof is computer-assisted (exact rational and
 interval arithmetic for the first and the large case, double precision with explicit error budgets for the column
 weight and the row-determinant caps) and not formalized; its scripts are in `exponent281/` (see
-`exponent281/README.md`).
+`exponent281/README.md`) and its certification is described in Appendix E. Sections 1-6 and their numbering are
+unchanged apart from the introduction, the abstract and a short added paragraph at the start of Section 6; the
+equilibrium section is now Section 8. A standalone draft of Section 7, written on the same day, is kept in
+`archive/`.
 
 ## Contents of the companion note on beta(4)
 
@@ -79,13 +81,14 @@ zeta(4)), with no error found.
 
 | Folder | Content |
 |---|---|
-| `paper/` | `catalan_design_extension_v2.tex` and `.pdf` (current); `catalan_design_extension.tex` and `.pdf` (version 1); `beta4_determinants.tex` and `.pdf` (companion note); `catalan_exponent281.tex` and `.pdf` (note on the exponent 280.59) |
-| `new_design/` | scripts for Sections 4, 5 and 7, with the logs and outputs of the runs cited in Appendix C; `runs/<design>/` holds the outputs for designs other than (96, 15, 6, 8, 5) |
+| `paper/` | `catalan_design_extension_v3.tex` and `.pdf` (current); `catalan_design_extension_v2.tex` and `.pdf` (version 2); `catalan_design_extension.tex` and `.pdf` (version 1); `beta4_determinants.tex` and `.pdf` (companion note) |
+| `new_design/` | scripts for Sections 4, 5 and 8 (Section 7 in version 2), with the logs and outputs of the runs cited in Appendix C; `runs/<design>/` holds the outputs for designs other than (96, 15, 6, 8, 5) |
 | `exponent/` | the measurements of Section 6 (`measure_scout.py` with its logs; `structure_scouts/` for Section 6.7; see `exponent/README.md`) |
 | `beta4/` | the measurement scripts of the companion note with their logs and the helper modules they import; `scouts/` holds its exploration scripts (see `beta4/README.md`) |
 | `sun/` | the check of Appendix D (`sun_catalan_check.py` with its log); `scouts/` holds the exploration scripts |
 | `verification/` | the verification report on the preprint and its four scripts (see `verification/README.md`) |
-| `exponent281/` | certification for the note on the exponent 280.59: scripts, trial data, reference pairs, results and logs (see `exponent281/README.md`) |
+| `exponent281/` | certification for Section 7 (exponent 280.59): scripts, trial data, reference pairs, results and logs (see `exponent281/README.md`) |
+| `archive/` | `catalan_exponent281.tex` and `.pdf`, a standalone draft of Section 7 (7 November 2026) |
 
 ## Scripts of the note
 
