@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ld}{\ell}
+\setlength{\emergencystretch}{3em}
+\DeclareMathOperator{\capop}{cap}
+
+\title{An irrationality exponent below 281 for Catalan's constant}
+\author{Marcos Costa Santos Carreira}
+\date{7 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+S.~Litsey's computer-assisted proof bounds the irrationality exponent of Catalan's constant by $295$, building on OpenAI's determinant method. In his argument every column of the determinant that is replaced by a prescribed point carries a binomial factor, which comes from bounding a generalized Vandermonde determinant entrywise. We replace this factor by a bound that depends on the free points, through the dual Cauchy identity. The new factor enters the energy method as a field on the columns. We re-fit the trial sequences of the energy method and the reference measures of Litsey's bound for the row determinant to this field, letting them depend on the number of prescribed columns, and we certify the resulting inequalities by computer. The irrationality exponent bound becomes $280.59$. The method and all ingredients other than those described here are Litsey's.
+\end{abstract}
+
+\section{Result and scope}
+
+Let $G=\sum_{j\ge0}(-1)^j(2j+1)^{-2}$ be Catalan's constant. OpenAI proved that $G$ is irrational \cite{OpenAI2026}, and Litsey turned the construction into an irrationality measure; his repository at commit \texttt{65cfcc2} \cite{Litsey} proves $\mu(G)\le295$ for the design $(58,9,3,5,3)$ with Davis' quadrature nodes \cite{Davis}. Our earlier note \cite{Carreira} extended OpenAI's construction to general designs. Litsey's constant is $\rho=58c_2+W_0$ with $c_2=3.596893$ and $W_0=87.23$, and his payment condition gives $295$.
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+Under the hypotheses certified in Litsey's repository at commit \texttt{65cfcc2} (listed in Section~\ref{sec:framework}), the bound of Section~\ref{sec:assembly} holds with $c_2'=3883273/10^6$ and $W'=56.21$. Hence $\rho'=58c_2'+W'=281.439834$ and $\mu(G)\le280.59$.
+\end{theorem}
+
+The changes with respect to Litsey's proof are:
+\begin{enumerate}
+\item the bound of Proposition~\ref{prop:vand} for the generalized Vandermonde determinant, in place of his Lemma~\texttt{binomvand};
+\item the column weight with this bound (Section~\ref{sec:weight});
+\item trial sequences and reference measures that depend on the fraction $\alpha$ of prescribed columns, as convex combinations of finitely many fitted ones (Lemma~\ref{lem:convex});
+\item the certification of the three cases of his final theorem at the new slope (Sections~\ref{sec:cases}--\ref{sec:near}) and of his alternative on near-extremal configurations with our trial (Proposition~\ref{prop:alt}).
+\end{enumerate}
+Litsey's Lean formalization does not cover these changes. The new inequalities are certified by the scripts of Section~\ref{sec:cert}, in exact rational and interval arithmetic for the first and the large case and for the alternative, and in double precision with explicit error bounds for the column weight and for the caps of the row-determinant case. Nothing in this note is formalized.
+
+\section{Litsey's framework}\label{sec:framework}
+
+We use the notation of Litsey's paper \cite[Sections 5--8 and Appendix]{Litsey} and of the Lean files named below. Put $\ld=\log 2$, $n=58N$, $m$ the number of prescribed columns and $\alpha=m/n$. The target rate is
+\[
+U_0=T_{296}=\frac{563964709}{250000000}+\frac{23.1132}{58^2}\qquad(\texttt{RouteI/Literals.lean}),
+\]
+where $23.1132=\Gamma_0$ is Litsey's gain from his bound for the row determinant. The final theorem (\texttt{RouteI/Theorem296.lean}, \texttt{catalan\_irrationalityMeasure\_295}) takes as hypotheses
+\begin{itemize}
+\item the content and gain bounds \texttt{hcontent}, \texttt{hgain} (unchanged here);
+\item \texttt{FreeFirstBound}: the constrained case, all $\alpha$, rate $U_0$, slope $c$;
+\item \texttt{FreeLargeBound}: the case with doubled interaction, $\alpha\ge\alpha_1=51/500$;
+\item \texttt{FreeNearBound}: the case with doubled interaction, $\alpha\le\alpha_1$, proved in his Section~7 by the comparison $|\det F(-5)|\le499^n\det F(0)$, the phase criterion (Theorem~\texttt{window}), the Gram bound and the final inequality \texttt{eq:budget};
+\item \texttt{hweights}: the weight of one column, binomial factor included, at most $e^{(\psi+o(1))N}$ with $\psi=87.23$.
+\end{itemize}
+With $\rho=58c+\psi$, the exponent $B$ is admissible when Litsey's condition $\mathrm{PayW}'$ of \texttt{GenD/PayW.lean} holds for $\rho$, $\kappa=B/\rho$ and $w=3/5$, $d_0=53$, $\delta=29\cdot10^{-8}$ and $\eta=7.98775+22.0607+23.1132-0.001=53.16065$. Its binding part is $d_0\rho+4d_0\delta B<\eta B$.
+
+We keep every certified ingredient of Litsey's proof that does not involve the columns: the content and gain bounds, Theorem~\texttt{window}, Lemmas \texttt{pick} and \texttt{compare}, the Gram bound with the gas measures $q_\pm$, the angular caps $\kappa_-=5489/10^5$, $\kappa_+=29557/(2\cdot10^5)$, the prescribed-row cap $\mathsf M\le-0.976$, and the bound $\mathsf I\le2.367346$ for the intercept at his reference pair.
+
+\section{The generalized Vandermonde determinant}\label{sec:vand}
+
+Let $s_1,\ldots,s_{n'}\in[0,1]$, let $E_1<\cdots<E_{n'}<n=n'+m$ be the exponents of the columns that remain integrals and $k_1,\ldots,k_m$ the missing exponents. Litsey's Lemma~\texttt{binomvand} bounds $|\det[s_l^{E_i}]|$ by $\prod_{i<l}|s_i-s_l|\prod_j\mathcal B(k_j)$ with binomial factors that do not depend on the points.
+
+\begin{proposition}\label{prop:vand}
+For every $\tau>0$,
+\[
+\bigl|\det[s_l^{E_i}]\bigr|\le\prod_{i<l}|s_i-s_l|\cdot\tau^{m(m-1)/2}\prod_{j=1}^m\tau^{-(n-1-k_j)}\prod_{l=1}^{n'}(1+\tau s_l)^m .
+\]
+\end{proposition}
+
+\begin{proof}
+Order the exponents decreasingly and put $\lambda_i=E_{n'+1-i}-(n'-i)$ for $i=1,\ldots,n'$. Then $\lambda$ is a partition and $\det[s_l^{E_i}]=\pm s_\lambda(s)\prod_{i<l}(s_i-s_l)$, where $s_\lambda$ is the Schur polynomial. Its largest part is $\lambda_1=E_{n'}-(n'-1)\le(n-1)-(n'-1)=m$, so the conjugate partition $\lambda'$ has at most $m$ parts. The dual Cauchy identity \cite[I.4.3$'$]{Macdonald} with $y_1=\cdots=y_m=\tau$ gives
+\[
+\prod_{l=1}^{n'}(1+\tau s_l)^m=\sum_\mu s_\mu(s)\,s_{\mu'}(\tau,\ldots,\tau).
+\]
+All terms are nonnegative, because Schur polynomials have nonnegative coefficients and $s_l\ge0$. The term $\mu=\lambda$ equals $s_\lambda(s)\tau^{|\lambda|}s_{\lambda'}(1^m)$, and $s_{\lambda'}(1^m)$ is a positive integer since $\lambda'$ has at most $m$ parts. Hence $0\le s_\lambda(s)\le\tau^{-|\lambda|}\prod_l(1+\tau s_l)^m$. Finally $\sum_iE_i=\binom n2-\sum_jk_j$, so
+\[
+|\lambda|=\sum_iE_i-\binom{n'}2=mn'+\binom m2-\sum_jk_j=\sum_{j=1}^m(n-1-k_j)-\binom m2 .\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+For $m=1$ the matrix $Q$ of Litsey's proof is the single entry $e_{n'-k}(s)$, and the proposition is the bound $e_r(s)\le\tau^{-r}\prod(1+\tau s_l)$. With $\tau$ optimized it is the saddle-point bound for $e_r$, which is sharp on the exponential scale. A numerical comparison with the exact determinant on random configurations gave ratios up to $0.9993$.
+\end{remark}
+
+In the energy method the factor $\prod_l(1+\tau s_l)^m=\exp\bigl(n\alpha\sum_l\log(1+\tau s_l)\bigr)$ adds the field $\alpha\log(1+\tau s)$ to the column field of every case. The factor $\tau^{-(n-1-k_j)}\le\tau^{-n(1-y_j)}$, $y_j=k_j/n$, goes into the weight of column $k_j$, and $\tau^{m(m-1)/2}\le1$ is dropped. We take $\tau=73/100$; Section~\ref{sec:assembly} records the effect of other values.
+
+\section{The weight of one column}\label{sec:weight}
+
+Litsey bounds the coefficient functional of column $k$ by his keyhole lemma \cite[Lemma~\texttt{keyhole}]{Litsey} on the circle $|z|=r$ with the real segments $r\le|z|\le1$, with
+\[
+\Phi_y(z)=(10-58y)\log|z|+6\log|1-z|+53\,g_E(z),\qquad g_E=\tfrac1{130}\operatorname{arccosh}\bigl(\tfrac12(|P-1|+|P+1|)\bigr),
+\]
+$P$ Davis' polynomial of degree $130$, and he fixes $r=3/5$.
+
+\begin{lemma}\label{lem:keyhole}
+Litsey's keyhole bound $|4\sum_lc_l[t^{E+2l}]P|\le4(1+E)\max(M,M')$ also holds for $r>1$ with $M=\max_{|t|=r}|F|$ and $M'=0$.
+\end{lemma}
+
+\begin{proof}
+Write $F=\Pi+R$ as in his proof. The functional is $\frac4\pi\int_{-1}^1\Pi(t)(1-t^2)^{-1/2}dt$, so it is at most $4\max_{[-1,1]}|\Pi|$. Since $[-1,1]$ lies inside $|t|=r$, the maximum principle bounds this by $4\max_{|t|=r}|\Pi|$. On $|t|=r$, Cauchy's estimate gives $|\pi_i|\le Mr^i$, hence $|R(t)|\le\sum_{i\le E}Mr^ir^{-i}=EM$ and $|\Pi|\le(1+E)M$.
+\end{proof}
+
+With Proposition~\ref{prop:vand} the cost of column $k$ is $58c+w(y)+58(1-y)\log(1/\tau)$, with $w(y)=\min_r\max_{\Gamma_r}\Phi_y$.
+
+\begin{proposition}[certified, \texttt{certify\_w58.py}]\label{prop:weight}
+$\sup_{0\le y\le1}\bigl(w(y)+58(1-y)\log\frac{100}{73}\bigr)\le56.20946<W'=56.21$.
+\end{proposition}
+
+The certificate uses $100$ cells in $y$, one radius $r\in[0.293,1.40]$ per cell, the $130$ roots of $P$ in dyadic brackets confirmed by exact integer sign evaluation, and corner bounds on arcs and segments (our certificate for the design $(72,11,4,6,4)$, adapted to the coefficients $10-58y$, $6$, $53$). For comparison, $w$ alone gives $52.18$ at $\tau=1$, and Litsey's binomial factor gives $87.23$.
+
+\section{Trials that depend on the number of prescribed columns}\label{sec:trials}
+
+Every case of the final theorem bounds, for fixed $m$, the integrand of one determinant by an energy functional that holds for any admissible trial sequences (first and large case) or reference pair (row-determinant case). The choice may therefore depend on $m$.
+
+\begin{lemma}\label{lem:convex}
+Let $\mathcal Q$ be a quadratic form and let $\Phi_x(u)$ be affine in $u$ for every $x$ in a set $X$. For trials $u_0,u_1$ and $t\in[0,1]$,
+\begin{gather*}
+\mathcal Q((1-t)u_0+tu_1)=(1-t)\mathcal Q(u_0)+t\mathcal Q(u_1)-t(1-t)\mathcal Q(u_1-u_0),\\
+\sup_X\Phi_x((1-t)u_0+tu_1)\le(1-t)\sup_X\Phi_x(u_0)+t\sup_X\Phi_x(u_1).
+\end{gather*}
+If a field contains the term $\alpha\log(1+\tau s)$ and $\alpha=(1-t)\alpha_0+t\alpha_1$, the field at $(\alpha,(1-t)u_0+tu_1)$ is the convex combination of the fields at $(\alpha_0,u_0)$ and $(\alpha_1,u_1)$.
+\end{lemma}
+
+\begin{proof}
+The first identity is the parallelogram law for a quadratic form. The second follows from affinity and $\sup(f+g)\le\sup f+\sup g$. The last statement holds because the term is linear in $\alpha$.
+\end{proof}
+
+\begin{remark}
+The $o(1)$ terms of Litsey's energy lemmas (Abel damping, truncation of the trial sequences to prefixes) depend on the $\ell^1$ and $\ell^2$ norms of the trial sequences. On the convex hull of finitely many trials these norms are bounded, so the choice of the prefix, the damping and $\nu_1$ in his proofs can be made uniformly in $\alpha$.
+\end{remark}
+
+For anchors $0\le\alpha_0<\alpha_1<\cdots$ with trials $u_i$ we use, for $\alpha\in[\alpha_i,\alpha_{i+1}]$, the trial $(1-t)u_i+tu_{i+1}$ with $t=(\alpha-\alpha_i)/(\alpha_{i+1}-\alpha_i)$. Each budget is then a quadratic polynomial in $\alpha$ on each interval, with coefficients enclosed by the certified quantities at the anchors.
+
+\section{The first and the large case}\label{sec:cases}
+
+\paragraph{Fields.} With $T(u,x)=\sum_ku_kT_k(x)/k$ and $S(v,x)=\sum_kv_kx^k/k$, the case with doubled interaction uses (Litsey's \texttt{rowFieldG}, \texttt{colFieldG}, \texttt{resFieldGen})
+\begin{align*}
+X(x)&=\tfrac{11}{29}\log|x|+\tfrac3{29}\log(1-x)-\tfrac{39}{29}\log(1+x^2)-4T(p,x)-S(v,x),\\
+Y_\alpha(s)&=\tfrac9{58}\log s+\tfrac3{58}\log(1-s)+2T(v,s)+\alpha\log(1+\tau s),\\
+\mathcal R(x)&=-\tfrac{53}{58}\log(1+x^2)-2T(p,x)\quad(x\in G_{58}),\qquad
+\mathcal N(y)=-\tfrac{53}{58}\log(1+y^2)+\tfrac{47}{58}\log y-p_1y,
+\end{align*}
+with $G_{58}=\{x\le-19501/10^5\}\cup\{x\ge98749/10^6\}$. With norm $N=2\|p\|^2+\frac12\|v\|^2$, caps $F=\sup X+\sup Y_\alpha$, $R=\sup\mathcal R$, $n_c=\sup\mathcal N$ and the fraction $t\in[0,\alpha]$ of prescribed points of the second kind, Litsey's budget (\texttt{secondEnd\_budget\_FK}) reads
+\[
+\bigl(-\tfrac6{29}+\tfrac{47}{29}\alpha-\alpha^2\bigr)\ld+N+(1-\alpha)F+\alpha R+t(\ld-R+n_c)-t^2\ld\le-U_0+\tfrac\ld2+c\alpha .
+\]
+We bound the terms in $t$ by $\max(\ld-R+n_c,0)^2/(4\ld)$. The constrained case uses $N=\|p\|^2+\frac12\|v\|^2$, the field $X_1(x)=\frac{11}{29}\log|x|+\frac3{29}\log(1-x)-\frac{49}{58}\log(1+x^2)+\lambda(\frac5{29}-\frac{2x^2}{1+x^2})-2T(p,x)-S(v,x)$ with $\lambda=1.68493357$, the same column field, and the budget $(-\frac6{29}+\frac{47}{29}\alpha-\alpha^2)\ld+N+(1-\alpha)F+\frac{5\lambda}{29}\alpha\le-U_0+\frac\ld2+c\alpha$ (\texttt{firstEnd\_budget\_FK}).
+
+\paragraph{Anchors.} The trials are re-fitted on Litsey's bases by convex quadratic programs, in the scripts \texttt{opt\_mid.py} and \texttt{opt\_first\_mid.py}: $160$ Chebyshev modes and $75$ geometric charges for the main trial, $40$ modes for the first trial, with coefficients rounded to multiples of $2^{-60}$. The large case uses anchors $51/500$, $3/10$, $1$. The first case uses Litsey's first trial at $\alpha=0$ with his certified caps ($N\le0.67761$, $F\le-2.48835$) and anchors $1/10,1/5,3/10,9/20,7/10,1$.
+
+\begin{proposition}[certified, \texttt{certify\_all295.py}, \texttt{certify\_check295.py}]\label{prop:cases}
+The $36$ field caps of Table~\ref{tab:caps} hold. With them, the budgets hold at rate $U_0$ for every $\alpha$ in the stated range as soon as $c\ge3.747669$ (first case, $\alpha\in[0,1]$) and $c\ge3.807835$ (large case, $\alpha\in[51/500,1]$).
+\end{proposition}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+large case, anchor & $N$ & $\sup X$ & $\sup Y_\alpha$ & $R$ & $n_c$\\
+\midrule
+$51/500$ & $0.635079$ & $-0.946454$ & $-1.409884$ & $-0.113948$ & $-0.760883$\\
+$3/10$ & $0.410515$ & $-0.907203$ & $-1.084380$ & $-0.166382$ & $-0.729399$\\
+$1$ & $0.096322$ & $-0.313895$ & $0.370437$ & $-0.355793$ & $-0.628071$\\
+\midrule
+first case, anchor & & $\sup X_1$ & $\sup Y_\alpha$ & & \\
+\midrule
+$1/10$ & & $-1.194112$ & $-1.361358$ & & \\
+$1/5$ & & $-1.154722$ & $-1.216168$ & & \\
+$3/10$ & & $-1.108448$ & $-1.068265$ & & \\
+$9/20$ & & $-1.024576$ & $-0.840565$ & & \\
+$7/10$ & & $-0.839351$ & $-0.440925$ & & \\
+$1$ & & $-0.464207$ & $0.112699$ & & \\
+\bottomrule
+\end{tabular}
+\caption{Certified caps of the first and the large case ($\tau=73/100$). The norms are computed in closed form, in interval arithmetic.}\label{tab:caps}
+\end{table}
+
+\section{The row-determinant case}\label{sec:near}
+
+\paragraph{The budget.} Litsey's final inequality for $\alpha\le\alpha_1$ (\texttt{CompletedGasTangent.capBudget}) is, for a reference pair $(R,C)$ of common mass $b$,
+\[
+\mathsf B(\alpha)=\mathsf A(R,C)+\mathsf I_{\mathrm{gas}}-\tfrac32(1-\alpha-b)^2\ld+(1-\alpha)\bigl(\capop F_\pm+\capop\mathsf C\bigr)+\alpha\mathsf M+\ld\bigl(\tfrac{75}{58}(1-\alpha)+\tfrac{(1-\alpha)^2}2+\tfrac{53}{58}\alpha\bigr),
+\]
+required to be at most $-U_0+\frac\ld2+c\alpha$. Here $\mathsf A=-\bigl(\frac12E(R,R)+E(C,C)-E(R,2_\#C)\bigr)$ is the reference intercept (Litsey's \texttt{anchorIntercept\_refQuad}), $F_\pm$ the free row fields and $\mathsf C$ the column field of his appendix \cite[\texttt{app:trials}]{Litsey}. Our column field is $\mathsf C(s)+\alpha\log(1+\tau s)$. The gas part, the angular caps and $\mathsf M$ do not involve $(R,C)$. Litsey's certified bound $\mathsf A(R_0,C_0)+\mathsf I_{\mathrm{gas}}\le2.367346$ at his reference pair gives $\mathsf I_{\mathrm{gas}}\le2.367346-\mathsf A(R_0,C_0)$, and we enclose $\mathsf A(R_0,C_0)\in[1.7416175832,1.7416175876]$. The mass square is nonpositive and is dropped.
+
+\begin{observation}
+At Litsey's reference pair the column field is constant to within $2\cdot10^{-4}$ on $[0.006,1]$ (it is close to an equilibrium). Adding $\alpha\log(1+\tau s)$ without changing the pair raises the column cap by $\alpha\log(1+\tau)$, which gives the slope $3.5943+\log1.73=4.142$ and no improvement. A re-fitted pair costs about $\int\log(1+\tau s)\,dC=0.344$ per unit of $\alpha$ to first order.
+\end{observation}
+
+\paragraph{Anchors.} At $13$ anchors $\alpha_j\in\{\frac1{400},\frac1{200},\frac3{400},\frac1{100},\frac1{80},\frac3{200},\frac7{400},\frac1{50},\frac1{40},\frac7{200},\frac1{20},\frac3{40},\frac{51}{500}\}$ we re-fit the weights of Litsey's $704$ row cells and $628$ column cells, in groups of four consecutive cells, by convex quadratic programs with the field $\alpha_j\log(1+\tau s)$ (\texttt{ri\_refit.py}). The weights are rounded to multiples of $2^{-52}$ and one column weight is corrected so that both masses equal the same dyadic $b_j\approx1-\alpha_j$. Between anchors the pair is the convex combination (Lemma~\ref{lem:convex}); $\alpha=0$ is Litsey's pair with his certified caps $\capop F_\pm+\capop\mathsf C\le-5.526387$.
+
+\begin{proposition}[certified, \texttt{ri\_cert7.py}]\label{prop:near}
+The caps and intercepts of Table~\ref{tab:near} hold, and with them $\mathsf B(\alpha)\le-U_0+\frac\ld2+c\alpha$ for all $\alpha\in(0,51/500]$ as soon as $c\ge c_{\mathrm{near}}=485409/125000=3.883272$. At $\alpha=0$ the budget is $-4.01\cdot10^{-7}$, as in Litsey's paper.
+\end{proposition}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+$\alpha_j$ & $\capop F_+$ & $\capop F_-$ & $\capop(\mathsf C+\alpha_j\log(1+\tau s))$ & $\mathsf A\le$\\
+\midrule
+$1/400$ & $-2.5779038$ & $-2.5779085$ & $-2.9397260$ & $1.733264316$\\
+$1/200$ & $-2.5758124$ & $-2.5758156$ & $-2.9326077$ & $1.724948569$\\
+$3/400$ & $-2.5737188$ & $-2.5737209$ & $-2.9254890$ & $1.716651027$\\
+$1/100$ & $-2.5716243$ & $-2.5716262$ & $-2.9183764$ & $1.708373402$\\
+$1/80$ & $-2.5695298$ & $-2.5695316$ & $-2.9112592$ & $1.700116547$\\
+$3/200$ & $-2.5674352$ & $-2.5674371$ & $-2.9041420$ & $1.691880673$\\
+$7/400$ & $-2.5653405$ & $-2.5653423$ & $-2.8970239$ & $1.683665614$\\
+$1/50$ & $-2.5632454$ & $-2.5632472$ & $-2.8899046$ & $1.675471063$\\
+$1/40$ & $-2.5590542$ & $-2.5590560$ & $-2.8756649$ & $1.659144035$\\
+$7/200$ & $-2.5506717$ & $-2.5506721$ & $-2.8471961$ & $1.626741715$\\
+$1/20$ & $-2.5380916$ & $-2.5380920$ & $-2.8044769$ & $1.578756302$\\
+$3/40$ & $-2.5171096$ & $-2.5171100$ & $-2.7332751$ & $1.500418552$\\
+$51/500$ & $-2.4944314$ & $-2.4944323$ & $-2.6563360$ & $1.418129718$\\
+\bottomrule
+\end{tabular}
+\caption{Certified caps and intercepts at the re-fitted reference pairs ($\tau=73/100$).}\label{tab:near}
+\end{table}
+
+\paragraph{The alternative.} Litsey's Proposition~\texttt{alternative} splits the configurations with $\alpha\le\alpha_1$: either the energy bound of the case with doubled interaction already suffices, or its excess over the target is at most $\delta(\alpha)$ and the deficit $\Delta$ of \cite[eq.~\texttt{squares}]{Litsey} relative to the trial $p$ is below that excess, so that the phase criterion holds. In Lean the criterion reads (\texttt{T4Instance.phase\_margin}, \texttt{one\_margin}, \texttt{phase\_rhs\_le})
+\[
+\tfrac{F_0}2+\sum_{k\le32}F_kp_k-\sqrt{H\delta/2}-\tfrac{\alpha F_0}4\ge0.4752,\qquad
+1-\alpha+p_2-\sqrt{\delta}\ge2\bigl(1+\tfrac1{1000}-\tfrac56\cdot\tfrac{48}{58}\bigr),
+\]
+with his test coefficients $F_k$ and $H=\sum kF_k^2\le0.7877$. With our column field his trial no longer works: the excess grows by about $0.245\alpha$.
+
+\begin{proposition}[certified, \texttt{certify\_check295.py}]\label{prop:alt}
+Let $p(\alpha)$ be the convex combination of Litsey's main trial at $\alpha=0$ (his caps) and our anchor at $51/500$. At slope $c=3.883273$ the excess $\delta(\alpha)$ of the budget of Section~\ref{sec:cases} satisfies both conditions above on $[0,51/500]$, with smallest margin $0.00954$ in the first.
+\end{proposition}
+
+\section{Assembly}\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Propositions~\ref{prop:cases}, \ref{prop:near} and \ref{prop:alt}, the three cases of Litsey's final theorem hold at rate $U_0$ with the slope $c_2'=3883273/10^6\ge\max(3.747669,3.807835,3.883272)$, where the binomial factors are replaced by the factors of Proposition~\ref{prop:vand}. The column factors of Proposition~\ref{prop:vand} and Proposition~\ref{prop:weight} give per-column constants $e^{(58c_2'+W'+o(1))N}$ in Litsey's expansion lemma. Hence his Theorem~\texttt{real} holds with $\rho'=58c_2'+W'=281.439834$. The content and gain hypotheses do not change. The condition $\mathrm{PayW}'$ holds at $B=280.59$: its binding part requires $B>53\rho'/(\eta-4\cdot53\delta)=280.58966$, and the other parts hold with room (checked in exact rational arithmetic). With Litsey's values the same computation gives $294.95609$, his $B^\ast$.
+\end{proof}
+
+\begin{remark}
+Floating-point scans of $\tau$ (Section~7 re-fitted, column weight recomputed) give $\rho'\approx282.13$, $281.80$, $281.88$ at $\tau=0.65$, $0.73$, $0.80$ (with uncertified caps), so $\tau=0.73$ is close to the best value. A common reference mass $b\ne1-\alpha$ gave no gain.
+\end{remark}
+
+\section{Certification}\label{sec:cert}
+
+\paragraph{First and large case, alternative.} The fields are covered by Taylor-model cells with exact rational polynomial shifts and mpmath interval logarithms (\texttt{fieldcert.py}, as in our earlier certificates), with target the floating-point maximum plus $10^{-6}$; no target had to be raised. The norms are evaluated in closed form in interval arithmetic. On each anchor interval the budget minus $c\alpha$ is a quadratic with interval coefficients, bounded at the end points and at the vertex. The alternative is checked on $2000$ subintervals of $[0,51/500]$.
+
+\paragraph{Row-determinant case.} The fields of Section~\ref{sec:near} are sums of potentials of uniform cells, of auxiliary measures on $16$ circles with closed-form kernels, of the reflection polynomial of degree $900$, and of logarithms. \texttt{ri\_cert.py} bounds them on cells $[x_1,x_2]$ (one sign, split at the auxiliary radii) by
+\[
+F(x)\le F_{\mathrm{far}}(x_m)+|F_{\mathrm{far}}'(x_m)|\,r+\tfrac12M_2r^2+(\text{near cells})+\varepsilon,
+\]
+with the following ingredients.
+
+\begin{lemma}\label{lem:unimodal}
+For a cell $[a,b]$ the potential $\mathrm{pot}(Y)=\frac1{b-a}\int_a^b\log|Y-t|\,dt$ is decreasing on $(-\infty,\frac{a+b}2]$ and increasing on $[\frac{a+b}2,\infty)$. Outside the cell, at distance $d$, $|\mathrm{pot}'|\le1/d$ and $|\mathrm{pot}''|\le1/d^2$.
+\end{lemma}
+
+\begin{proof}
+$\mathrm{pot}'(Y)=(\log|Y-a|-\log|Y-b|)/(b-a)$, which has the sign of $Y-\frac{a+b}2$. Outside the cell $\mathrm{pot}^{(j)}$ is the average of $\partial_Y^j\log|Y-t|$, bounded by $(j-1)!/d^j$.
+\end{proof}
+
+Hence a near cell with positive weight is bounded by its larger value at the two ends of the $Y$-interval, a near cell with negative weight by its value at the point of the interval closest to the cell centre. For far cells, $\frac{d^2}{dx^2}\mathrm{pot}(x+1/x)=\mathrm{pot}''Y'^2+\mathrm{pot}'Y''$ is bounded with $|Y'|\le1/x_{\min}^2-1$ and $|Y''|\le2/x_{\min}^3$.
+
+\begin{lemma}
+For the auxiliary kernel $g(z)=\sum_kc_kz^k\cos k\phi$ with $c_k=-q^k(1+Ak+Bk^2)/k$, $g(z)=-\operatorname{Re}\bigl[-\log(1-w)+\frac{Aw}{1-w}+\frac{Bw}{(1-w)^2}\bigr]$, $w=qze^{i\phi}$, and for $|z|\le\zeta<1/q$, with $p=q\zeta$,
+\[
+|g'(z)|\le q\Bigl(\tfrac1{1-p}+\tfrac A{(1-p)^2}+\tfrac{B(1+p)}{(1-p)^3}\Bigr),\qquad
+|g''(z)|\le q^2\Bigl(\tfrac1{(1-p)^2}+\tfrac{2A}{(1-p)^3}+\tfrac{B(2p+4)}{(1-p)^4}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Sum the geometric series, differentiate in $w$ and use $|1-w|\ge1-p$, $|w|\le p$.
+\end{proof}
+
+The reflection polynomial has nonnegative coefficients $m_k/k$, so its second derivative on $[0,x_2]$ is at most $\sum m_k(k-1)x_2^{k-2}$. On $0<|x|\le10^{-6}$ the potentials are bounded by $\log(|Y|\pm T)$ with $T$ the largest cell end, which leaves $\frac{11}{29}\log|x|$ plus bounded terms; the resulting bound is about $-6.8$. Near $x=\pm1$, $x=0$ and $s\in\{0,1\}$ the logarithms are bounded by their values at the worse end. Every floating-point evaluation carries an explicit error budget (relative $10^{-13}$ of the magnitudes involved, the cancellation error $4\cdot10^{-16}(|F(Y-a)|+|F(Y-b)|)/(b-a)$ of the cell potentials, the error of the midpoint formula for thin cells, and the derivative errors times $r$). The pair energies are enclosed by a series with explicit remainder $\rho^6/(6(1-\rho^2))$ when $\rho=\frac{h_i+h_j}{2|m_i-m_j|}\le\frac1{10}$ and by the closed form in $40$-digit interval arithmetic otherwise (\texttt{ri\_energy\_cert.py}). Targets are the floating-point maxima plus $10^{-5}$; one target was raised once (column cap at $\alpha=1/20$, to $+2\cdot10^{-5}$).
+
+\paragraph{Checks of the certificates.} (i) At Litsey's reference pair the covers certify his caps $-2.579777$ (both signs) and $-2.946610$, and the row cap down to $-2.57985$. (ii) With the target $10^{-5}$ below the floating-point maximum the cover fails, as it must. (iii) On about $2000$ random cells, cells adjacent to the $16$ radii and cells near $0$ and $\pm1$, every bound exceeds the maximum of the floating-point field on $60$--$200$ sample points of the cell (smallest difference $3.5\cdot10^{-9}$). (iv) The checker was run independently on the result files of the runs.
+
+\paragraph{Runs.} The runs were made by the author on one core, in this order: \texttt{certify\_w58.py} ($30$\,s), \texttt{ri\_refit.py}, \texttt{certify\_all295.py} ($36$ covers, $741$\,s), \texttt{ri\_cert7.py} ($4122$\,s) and \texttt{certify\_check295.py}, whose last line reads
+\[\texttt{GATE\_FAILS = 0}.\]
+The scripts and results are in the deposit (see Data availability).
+
+\section{Scope and open points}
+
+\begin{itemize}
+\item The column weight and the row-determinant caps are certified in double precision with explicit error budgets, not with an interval library. A re-run of \texttt{ri\_cert.py} with interval arithmetic (or Litsey's polynomial certificates) would remove this point.
+\item The changes are not formalized. In Lean they would enter as new instances of \texttt{FreeFirstBound}, \texttt{FreeLargeBound}, \texttt{FreeNearBound} and a weight hypothesis without \texttt{binomBeta}; the near case would need the convex combinations of reference pairs, which his \texttt{capBudget} (one anchor per $\alpha$) does not provide.
+\item The bound of Proposition~\ref{prop:vand} keeps the product over the free points, so the layer described here is close to its limit: the remaining cost of the field is about $0.32$ per unit of $\alpha$ in the binding case, against the first-order value $0.344$.
+\end{itemize}
+
+\section*{Data availability}
+The scripts, the trial data, the fitted reference pairs, the result files and the run logs are deposited together with this note on Zenodo (folder \texttt{certification}) and are in the repository \url{https://github.com/MarcosCarreira/catalan-designs} (folder \texttt{exponent281}). Litsey's repository is not redistributed; the scripts read the files they need, as text, from the archive of his repository at the commit above.
+
+\section*{Acknowledgement}
+The method, the framework and all certified ingredients not described above are S.~Litsey's \cite{Litsey}, building on OpenAI's proof \cite{OpenAI2026} and on C.~Davis' quadrature nodes \cite{Davis}. This note was prepared with the assistance of an AI system (Claude, Anthropic), which wrote the scripts, carried out the exploratory computations and drafted the text under the author's direction; the certification runs were made by the author.
+
+\begin{thebibliography}{9}
+\bibitem{Litsey} S.~Litsey, \emph{An irrationality measure for Catalan's constant}, paper and Lean formalization, \url{https://github.com/slitsey/catalan-irrationality-measure}, commit \texttt{65cfcc216b2fd8a6c52f84a8ea41fb654b11eddb} (November 2026).
+\bibitem{OpenAI2026} OpenAI, \emph{Catalan's constant is irrational}, preprint dated 24 September 2026, with a Lean formalization, \url{https://github.com/openai/math}.
+\bibitem{Davis} C.~Davis, Lean formalization of the quadrature polynomial of degree $130$ and its nodes, as contained in \cite{Litsey} (folder \texttt{CatalanMeasure/GenD/Signed/Davis}).
+\bibitem{Macdonald} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, 1995.
+\bibitem{Carreira} M.~C.~S.~Carreira, \emph{General designs and an irrationality exponent for Catalan's constant}, Zenodo, doi:10.5281/zenodo.23326324 (2026).
+\end{thebibliography}
+
+\noindent\small This note is distributed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+\end{document}
