@@ -1,13 +1,14 @@
 # Catalan designs
 
-Marcos Costa Santos Carreira, October-November 2026.
+Marcos Costa Santos Carreira, October-December 2026.
 
 This repository holds the paper *General designs and an irrationality exponent for Catalan's constant*
 (`paper/catalan_design_extension_v3`, revised 7 November 2026; version 2, of 21 October 2026, is
 `paper/catalan_design_extension_v2`, and version 1, of 9 October 2026, is `paper/catalan_design_extension`), its
 companion note *Determinant constructions for the Dirichlet beta value at four* (`paper/beta4_determinants`), the
 scripts and run logs behind every computed statement in them, and the verification report on the preprint they
-build on.
+build on. It also holds the paper *Algebraic independence of pi, log 2 and Catalan's constant* (`independence/`,
+14 December 2026), with its Lean file and the record of the build that checked it.
 
 Archived on Zenodo (the first DOI of each line resolves to the latest version):
 
@@ -78,6 +79,26 @@ construction for G, and the excess comes from the denominators of weight four. T
 as such in the note. Appendix A records our checks of the proofs of A. Fauzan (zeta(5)) and L. Lai (1, zeta(3),
 zeta(4)), with no error found.
 
+## Contents of the paper on algebraic independence (14 December 2026)
+
+*Algebraic independence of pi, log 2 and Catalan's constant* (`independence/paper/`) deduces two results from
+theorems of OpenAI's release of 12 December 2026 (<https://github.com/openai/math>: five preprints and a Lean
+formalization).
+
+1. The irrationality exponent of G is 2 (Theorem 1). G is the imaginary part of the dilogarithm at i, an iterated
+   integral on the projective line minus 0, 1 and infinity, so it lies in the field of iterated integrals on
+   curves of the release, whose irrational real elements have irrationality exponent 2.
+2. pi, log 2 and G are algebraically independent over the algebraic numbers, and so are pi, log 2, G and zeta(3)
+   (Theorem 2). In particular G is transcendental and G/pi^2 is irrational.
+
+Both deductions are formalized in Lean (`independence/lean/CatalanExponent.lean`) and were checked inside the
+release, with the axioms propext, Classical.choice and Quot.sound only; `independence/README.md` describes the
+build, the one change made to the release, and the record of the run. Two of the release theorems used have no
+published proof in prose. Section 6 of the paper gives a second proof of the independence of pi, log 2 and G that
+does not use the release theorem on Dirichlet L-values and assumes instead two hypotheses stated there. The note
+above bounds mu(G) from above with explicit constants; Theorem 1 gives the exact value by a different method,
+without an explicit constant.
+
 ## Layout
 
 | Folder | Content |
@@ -135,10 +156,12 @@ on the committed files.
 
 ## Licence
 
-Code: MIT (`LICENSE`). The note and the report (`paper/`, `verification/verification_report.*`):
+Code: MIT (`LICENSE`). The note, the report and the paper on algebraic independence (`paper/`,
+`verification/verification_report.*`, `independence/paper/`):
 Creative Commons Attribution 4.0 International (`LICENSE-paper.md`).
 
 ## Acknowledgement
 
 The note, the scripts and this repository were prepared with the assistance of Claude (Anthropic).
-All production runs were made by the author on his own computer.
+All production runs were made by the author on his own computer, except the Lean build in `independence/`,
+which the author ran on a rented cloud machine.
