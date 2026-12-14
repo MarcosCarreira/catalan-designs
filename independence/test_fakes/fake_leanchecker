@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "fake leanchecker $* (LEAN_PATH=$LEAN_PATH)"; exit 0

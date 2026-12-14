@@ -1,0 +1,40 @@
+theorem1_build.sh run 20261214_182140 (log /root/logs/theorem1_build_20261214_182140.log): all steps done
+step                                                 result      min  peak_GB  largest module / first error
+4.0 MixedTate.Dirichlet.TrivialIndex (defines DLIndex.zeta) ok          0.2      0.0  -
+PATCH: PPOmegaAction.lean without trunc_preserves, rg_toTrunc_cut, snTruncate_zero (used nowhere in the release); md5 59c83158
+       all other files as released (PPProjective md5 16867564); originals in /root/patch_backup
+preflight G_summable/G_hasSum: exit 0; 'Pre.G_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound] 
+preflight instance check (Mathlib level): exit 0 
+preflight leanchecker on Pre: exit 0 warning: fixed-point-theorems: repository '/root/work/math-main/lean/.lake/packages/fixed-point-theorems' has local changes
+=== steps 1-3 skipped (START_STEP=4: built in an earlier run on this disk)
+CatalanExponent.lean (md5 c208a7f6): exit 0
+/root/work/math-main/lean/CatalanExponent.lean:56:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/math-main/lean/CatalanExponent.lean:56:12: warning: Unused tactic linter: `rw [norm_div, norm_pow, norm_neg, norm_one, one_pow, norm_pow, Real.norm_natCast]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/work/math-main/lean/CatalanExponent.lean:110:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/math-main/lean/CatalanExponent.lean:110:8: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/work/math-main/lean/CatalanExponent.lean:131:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/math-main/lean/CatalanExponent.lean:131:8: warning: Unused tactic linter: `simpa using natCast_mem (algebraicClosure ℚ ℂ) 2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CatalanExponent.catalan_irrationality_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanExponent.pi_log2_G_algebraicIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanExponent.pi_log2_G_zeta3_algebraicIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanExponent.G_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanExponent.pi_log2_G_algebraicIndependent_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanExponent.pi_log2_G_zeta3_algebraicIndependent_default' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+leanchecker CatalanExponent: exit 0 warning: fixed-point-theorems: repository '/root/work/math-main/lean/.lake/packages/fixed-point-theorems' has local changes
+leanchecker Deep.Absolute.PPOmegaAction: exit 0 warning: fixed-point-theorems: repository '/root/work/math-main/lean/.lake/packages/fixed-point-theorems' has local changes
+leanchecker Deep.Absolute.PPProjective: exit 0 warning: fixed-point-theorems: repository '/root/work/math-main/lean/.lake/packages/fixed-point-theorems' has local changes
+leanchecker --fresh CatalanExponent: exit 124 (124 = limit 120 min) warning: fixed-point-theorems: repository '/root/work/math-main/lean/.lake/packages/fixed-point-theorems' has local changes

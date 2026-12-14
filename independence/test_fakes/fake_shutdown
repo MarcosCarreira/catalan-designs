@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "FAKE SHUTDOWN $*" >> "$TB/shutdown_called"

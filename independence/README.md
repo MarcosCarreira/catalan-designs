@@ -1,0 +1,78 @@
+# independence: algebraic independence of pi, log 2 and Catalan's constant
+
+Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
+(`independence/paper/catalan_G_independence_20261214.pdf`, 14 December 2026).
+
+The paper proves the algebraic independence of pi, log 2 and Catalan's constant G over the algebraic numbers
+conditionally on two hypotheses about preprints of OpenAI's release of 12 December 2026
+(<https://github.com/openai/math>), and records two machine-checked results obtained inside the Lean
+formalization of that release:
+
+- the irrationality exponent of G is 2 (`catalan_irrationality_exponent`);
+- pi, log 2 and G are algebraically independent over the algebraic numbers, without the two hypotheses
+  (`pi_log2_G_algebraicIndependent`), and so are pi, log 2, G and zeta(3)
+  (`pi_log2_G_zeta3_algebraicIndependent`).
+
+The final Lean statements use only Mathlib notions and our definition of G by its series. Their proofs rest on
+theorems of the release; one of them, `MixedTate.DirichletOverOne.assembled` (algebraic independence of a family
+of Dirichlet L-values over the field of periods of 1-motives), has no challenge file and no prose proof in the
+release's preprints. See Section 7 of the paper and `docs/MATH_LEAN_MAP.md`.
+
+## Result of the check (14 December 2026)
+
+Lean 4.34.1 with the dependencies pinned by the release (Mathlib d13f23b), on an AWS r7g.8xlarge
+(32 vCPU, 247 GB, Ubuntu 24.04, arm64):
+
+| Theorem | Axioms reported by `#print axioms` |
+|---|---|
+| `catalan_irrationality_exponent` | propext, Classical.choice, Quot.sound |
+| `pi_log2_G_algebraicIndependent` (and `_default`, restated with Mathlib's default instances) | propext, Classical.choice, Quot.sound |
+| `pi_log2_G_zeta3_algebraicIndependent` | propext, Classical.choice, Quot.sound |
+| `G_hasSum` (the series defining G converges absolutely to G) | propext, Classical.choice, Quot.sound |
+
+`leanchecker` (the kernel replay shipped with the toolchain) accepted `CatalanExponent`,
+`Deep.Absolute.PPOmegaAction` (modified) and `Deep.Absolute.PPProjective`. `leanchecker --fresh CatalanExponent`,
+which also replays every imported module from scratch on one core, was started and stopped at its limit of
+120 minutes without a result (exit 124; see `results/RESULT.txt`).
+
+Each `leanchecker` line in `results/RESULT.txt` carries the warning "fixed-point-theorems: repository … has local
+changes". That dependency is pinned at Lean 4.32.0; the release's `lakefile.lean` adapts it, and its other
+dependencies, to Lean 4.34.1 with the patches in its `patches/` folder (here `fixed-point-theorems-lean4341.patch`).
+We checked on the build machine that the package on disk is exactly the pinned commit with that patch applied
+(`git apply -R --check` succeeds). We made no change to any dependency.
+
+## Change to the release
+
+The build used the release unchanged except `lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean`,
+from which three lemmas are removed: `trunc_preserves`, `rg_toTrunc_cut`, `snTruncate_zero`. No other declaration
+of the release refers to them (a build that succeeds without them confirms this). The first and the third raise
+the heartbeat limit to 4,000,000; their checks did not fit in 247 GB. The change is `lean/PPOmegaAction.diff`.
+OpenAI's `lean/` folder is licensed under the Apache License 2.0; the diff is a modification of that file.
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `paper/` | `catalan_G_independence_20261214.tex` and `.pdf` |
+| `lean/CatalanExponent.lean` | our Lean file (compiled inside the release's `lean/` folder) |
+| `lean/PPOmegaAction.diff` | the change to the release |
+| `scripts/cloud_check.sh` | first setup on a fresh Ubuntu 24.04 server: packages, Lean installer, the release's `lean/` folder, `lake update`, Mathlib cache |
+| `scripts/theorem1_build.sh` | staged build of the 4758 release modules the file imports, compilation of our file, axioms, leanchecker; writes RESULT.txt and powers the machine off |
+| `tools/` | analysis of the release sources: import closure, modules with raised heartbeat limits, dependency order, assembly tree of `DirichletOverOne.assembled` |
+| `test_fakes/` | fake `lake`, `leanchecker` and `shutdown` used to test `theorem1_build.sh` before running it |
+| `results/` | `RESULT.txt` and the log of the run of 14 December 2026 |
+| `docs/MATH_LEAN_MAP.md` | statement-by-statement map between the paper and the Lean file |
+| `docs/THEOREM1_BUILD_PLAN.md` | the build plan, the risk map of the release modules and the memory rule of thumb |
+
+## Reproducing the check
+
+1. A Linux machine with at least 128 GB of memory (the largest module, `Deep.Absolute.PPProjective`, peaks at
+   about 115 GB) and about 60 GB of disk; the run took about 3 hours on 32 cores.
+2. Put the release archive (`math-main.zip` from <https://github.com/openai/math>) and `lean/CatalanExponent.lean`
+   in `/root`, then run `scripts/cloud_check.sh` as root; it unpacks the release, fetches the dependencies and the
+   Mathlib cache. Stop it after the Mathlib cache step (its build stage is superseded by the next script).
+3. Run `scripts/theorem1_build.sh` as root (inside `tmux`). It checks the hashes of the release files it patches
+   and of our file, applies the change above, builds in stages, and writes `/home/ubuntu/RESULT.txt`.
+
+Hashes: `CatalanExponent.lean` md5 c208a7f6af443d01b7db12e560ea3951; release archive sha256 begins
+988d73ba7e5de1ec; `PPOmegaAction.lean` (release) md5 ccd66d1011aadcc8703622149382cf57.
