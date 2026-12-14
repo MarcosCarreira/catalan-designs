@@ -1,22 +1,24 @@
 # independence: algebraic independence of pi, log 2 and Catalan's constant
 
 Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
-(`independence/paper/catalan_G_independence_20261214.pdf`, 14 December 2026).
+(`independence/paper/catalan_G_independence_20261214.pdf`, 14 December 2026), archived on Zenodo:
+doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244).
 
-The paper proves the algebraic independence of pi, log 2 and Catalan's constant G over the algebraic numbers
-conditionally on two hypotheses about preprints of OpenAI's release of 12 December 2026
-(<https://github.com/openai/math>), and records two machine-checked results obtained inside the Lean
-formalization of that release:
+The paper deduces two results from theorems of OpenAI's release of 12 December 2026
+(<https://github.com/openai/math>), and the deductions were checked inside the Lean formalization of that release:
 
 - the irrationality exponent of G is 2 (`catalan_irrationality_exponent`);
-- pi, log 2 and G are algebraically independent over the algebraic numbers, without the two hypotheses
+- pi, log 2 and G are algebraically independent over the algebraic numbers
   (`pi_log2_G_algebraicIndependent`), and so are pi, log 2, G and zeta(3)
   (`pi_log2_G_zeta3_algebraicIndependent`).
 
-The final Lean statements use only Mathlib notions and our definition of G by its series. Their proofs rest on
-theorems of the release; one of them, `MixedTate.DirichletOverOne.assembled` (algebraic independence of a family
-of Dirichlet L-values over the field of periods of 1-motives), has no challenge file and no prose proof in the
-release's preprints. See Section 7 of the paper and `docs/MATH_LEAN_MAP.md`.
+The final Lean statements use only Mathlib notions and our definition of G by its series. Their proofs depend on
+theorems of the release. Two of them have no prose proof in the release's preprints: `irrationality_exponent`
+(irrational real numbers in the field of iterated integrals on curves have irrationality exponent 2), which has a
+challenge file, and `MixedTate.DirichletOverOne.assembled` (algebraic independence of a family of Dirichlet
+L-values over the field of periods of 1-motives), which has none. Section 6 of the paper gives a second proof of
+the independence of pi, log 2 and G that does not use the second and assumes instead two hypotheses stated there.
+See Sections 3-5 and Appendix A of the paper and `docs/MATH_LEAN_MAP.md`.
 
 ## Result of the check (14 December 2026)
 

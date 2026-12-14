@@ -14,7 +14,7 @@ Archived on Zenodo (the first DOI of each line resolves to the latest version):
 
 - *General designs and an irrationality exponent for Catalan's constant*: doi:10.5281/zenodo.23326324 (v1: 10.5281/zenodo.23326325; v2: 10.5281/zenodo.23532239; v3: 10.5281/zenodo.24042950)
 - *Determinant constructions for the Dirichlet beta value at four*: doi:10.5281/zenodo.23326646 (v1: 10.5281/zenodo.23326647)
-- *Algebraic independence of pi, log 2 and Catalan's constant*: Zenodo record to follow (folder `independence/`)
+- *Algebraic independence of pi, log 2 and Catalan's constant*: doi:10.5281/zenodo.25212243 (v1: 10.5281/zenodo.25212244; folder `independence/`)
 
 The preprint is OpenAI, *Catalan's constant is irrational*, 24 September 2026:
 <https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf>.
