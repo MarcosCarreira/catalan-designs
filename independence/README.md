@@ -3,7 +3,7 @@
 Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
 (`independence/paper/catalan_G_independence_v2_20261214.pdf`, version 2; version 1 is
 `independence/paper/catalan_G_independence_20261214.pdf`, 14 December 2026), archived on Zenodo:
-doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244). Version 2 changes the wording of the
+doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710). Version 2 changes the wording of the
 abstract and the description of the Lean proof of the irrationality exponent; the mathematics and the Lean file
 are unchanged.
 
