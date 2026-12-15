@@ -91,10 +91,13 @@ formalization).
 2. pi, log 2 and G are algebraically independent over the algebraic numbers, and so are pi, log 2, G and zeta(3)
    (Theorem 2). In particular G is transcendental and G/pi^2 is irrational.
 
-Both deductions are formalized in Lean (`independence/lean/CatalanExponent.lean`) and were checked inside the
+Both results are formalized in Lean (`independence/lean/CatalanExponent.lean`) and were checked inside the
 release, with the axioms propext, Classical.choice and Quot.sound only; `independence/README.md` describes the
-build, the one change made to the release, and the record of the run. Two of the release theorems used have no
-published proof in prose. Section 6 of the paper gives a second proof of the independence of pi, log 2 and G that
+build, the one change made to the release, and the record of the run. Two of the release theorems used in the
+paper have no published proof in prose. The Lean proof of Theorem 1 shows that G lies in the field of iterated
+integrals through a third release theorem, also without a prose proof, in place of the explicit integral of the
+paper. Version 2 of the paper (`independence/paper/catalan_G_independence_v2_20261214`) states this, and opens its
+abstract with the dependence on the released theorems; the mathematics is unchanged. Section 6 of the paper gives a second proof of the independence of pi, log 2 and G that
 does not use the release theorem on Dirichlet L-values and assumes instead two hypotheses stated there. The note
 above bounds mu(G) from above with explicit constants; Theorem 1 gives the exact value by a different method,
 without an explicit constant.

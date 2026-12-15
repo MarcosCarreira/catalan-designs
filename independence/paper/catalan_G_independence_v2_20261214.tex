@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+\renewcommand{\thehypothesis}{H\arabic{hypothesis}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Gm}{\mathbb{G}_{m}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\MT}{\mathrm{MT}}
+
+\title{Algebraic independence of $\pi$, $\log 2$ and Catalan's constant}
+\author{Marcos Costa Santos Carreira\\ \texttt{marcoscscarreira@gmail.com}}
+\date{14 December 2026; version 2}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Using theorems on the transcendence of periods that OpenAI released on 12 December 2026, together with their formalization in the proof assistant Lean, we show that Catalan's constant has irrationality exponent two, and that pi, the logarithm of two and Catalan's constant are algebraically independent over the field of algebraic numbers. In particular Catalan's constant is transcendental, and its quotient by the square of pi is irrational. Two of the released theorems we use, one on rational approximations to periods of curves and one on the algebraic independence of Dirichlet L-values over the field of periods of 1-motives, have no published proof in prose. We give a second proof of the algebraic independence that does not use the second of them; it assumes instead a theorem of one of the released preprints, which bounds the transcendence degree of the periods of a motive from below by the dimension of its Galois image, and the extension of a construction of another preprint to the Gaussian field. We formalized the deductions in Lean and checked them inside the released formalization; for the irrationality exponent, the formal proof replaces our argument that Catalan's constant lies in the field of iterated integrals on curves by a further released theorem, which also has no published proof in prose.
+\end{abstract}
+
+\section{Introduction}
+
+Catalan's constant is
+\[
+  G=\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}=1-\frac1{3^2}+\frac1{5^2}-\cdots=0.9159655941\ldots
+\]
+Its irrationality was proved in 2026 \cite{OAIcat}. We write $\Qbar$ for the field of algebraic numbers in $\C$. The irrationality exponent $\mu(x)$ of an irrational real number $x$ is the supremum of the real numbers $w$ for which there are infinitely many pairs of integers $(p,q)$ with $q\ge1$ and $0<|x-p/q|<q^{-w}$; by Dirichlet's approximation theorem $\mu(x)\ge2$. The following results are deduced from theorems on periods released by OpenAI on 12 December 2026, stated in Section~\ref{sec:release}.
+
+\begin{theorem}\label{thm:exponent}
+$\mu(G)=2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:formal}
+The numbers $\pi$, $\log2$ and $G$ are algebraically independent over $\Qbar$. So are $\pi$, $\log 2$, $G$ and $\zeta(3)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:formal}
+$G$ is transcendental, $G/\pi^2$ is irrational, and $G\notin\Qbar(\pi,\log2)$.
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:formal}.
+\end{proof}
+
+The irrationality of $G$ was proved in September 2026 \cite{OAIcat}, by comparing two bounds for a sequence of determinants. The same comparison gives upper bounds for $\mu(G)$ with explicit constants: $10^8$ by Jha \cite{Jha}, $8\,127$ and then $295$ by Litsey \cite{Litsey,LitseyB}, $280.59$ by the author \cite{MCSC}, and $270$ by Litsey \cite{LitseyB}. Theorem~\ref{thm:exponent} gives the exact value by a different method, without an explicit constant, and Theorem~\ref{thm:formal} gives the transcendence of $G$.
+
+Both theorems are deduced from theorems on periods released by OpenAI on 12 December 2026 \cite{Repo}, a group of preprints dated 11 December 2026 together with a formalization of part of their results in Lean. A period is a complex number obtained by integrating an algebraic differential form over a domain defined by algebraic equations, all with algebraic coefficients; $\pi$, $\log 2$ and $G$ are periods. Section~\ref{sec:release} states the four results of the release that we use. They are formal theorems of the release, checked by Lean's kernel. For two of them, the ones on rational approximation and on Dirichlet $L$-values, we found no proof in prose among the released preprints; none of the preprints has been refereed. Theorem~\ref{thm:exponent} is proved in Section~\ref{sec:exponent}, and Theorem~\ref{thm:formal} in Section~\ref{sec:formal}.
+
+The proof of Theorem~\ref{thm:formal} uses the theorem on Dirichlet $L$-values for the transcendence of $G$ over the field of periods of $1$-motives, and this theorem has no published proof in prose. Section~\ref{sec:conditional} gives a second proof of the independence of $\pi$, $\log 2$ and $G$ that does not use it. That proof applies a theorem of the preprint \cite{Mono}, which bounds the transcendence degree of the periods of a motive from below by the dimension of the image of the Galois group acting on its $2$-adic realization, to the motive of paths from the tangential base point at $0$ to the point $i$ on the projective line minus $0$, $1$ and $\infty$. The Galois image is computed from two arithmetic facts: the unit $1-i$ is not a root of unity, and the dilogarithm class of $i$ in the $K$-theory of $\Q(i)$ is not zero, because its regulator is $G$. The proof assumes two hypotheses (Section~\ref{sec:hyp}): the theorem of \cite{Mono} as stated, and the extension to the point $i$, defined over $\Q(i)$, of a construction made over $\Q$ in the preprint \cite{OddZ}.
+
+The paper is organized as follows. Section~\ref{sec:dilog} records the identity that expresses $G$ through the dilogarithm at $i$, which both proofs use. Section~\ref{sec:release} states the four results of the release and what is known about their proofs. Sections~\ref{sec:exponent} and~\ref{sec:formal} prove Theorems~\ref{thm:exponent} and~\ref{thm:formal}. Section~\ref{sec:conditional} gives the second proof of the independence of $\pi$, $\log2$ and $G$. Section~\ref{sec:remarks} contains remarks, and Section~\ref{sec:conclusion} summarizes what is proved and what remains open. The deduction of Section~\ref{sec:formal} is formalized in Lean, and so is Theorem~\ref{thm:exponent}, with a different proof that $G$ lies in the field of periods used in Section~\ref{sec:exponent}; Appendix~A describes the formalization and its check.
+
+\section{The dilogarithm at \texorpdfstring{$i$}{i}}\label{sec:dilog}
+
+Catalan's constant is the imaginary part of the dilogarithm at the imaginary unit. This identity places $G$ among the periods used below: in Section~\ref{sec:exponent} it shows that $G$ is an iterated integral on a curve, and in Section~\ref{sec:conditional} it identifies $G$ among the periods of a motive of paths.
+
+With the principal branch of the dilogarithm $\Li_2(z)=\sum_{k\ge1}z^k/k^2$ on the closed unit disk,
+\begin{equation}\label{eq:li2i}
+  \Li_2(i)=-\frac{\pi^2}{48}+iG ,
+\end{equation}
+since the real part is $\sum_{k\ge1}\cos(\pi k/2)/k^2=\tfrac14\sum_{m\ge1}(-1)^m/m^2=-\pi^2/48$ and the imaginary part is $\sum_{k\ge1}\sin(\pi k/2)/k^2=G$.
+
+\section{Results of the release}\label{sec:release}
+
+Theorems~\ref{thm:exponent} and~\ref{thm:formal} are deduced from four theorems of the release. This section states them, with the two fields of periods they involve, and records what is known about their proofs.
+
+Let $\mathcal F$ be the field generated over $\Qbar$ by the iterated integrals of one-forms $\sum f\,dg$ on smooth affine curves over $\Qbar$, along piecewise $C^1$ paths with algebraic endpoints, and let $F_1$ be the field generated over $\Qbar$ by the periods of $1$-motives. The Lean formalization of the release \cite{Repo} contains the following theorems; we give their Lean names in brackets.
+
+\begin{theorem}[{\cite{Scope}; \texttt{irrationality\_exponent}}]\label{rel:approx}
+Every irrational real number in $\mathcal F$ has irrationality exponent two.
+\end{theorem}
+
+\begin{theorem}[{\cite{Repo}; \texttt{algebraicIndependent\_pi\_primeLogs}}]\label{rel:logs}
+$\pi$ and the logarithms of all prime numbers are algebraically independent over $\Qbar$.
+\end{theorem}
+
+\begin{theorem}[{\cite{Repo}; \texttt{DirichletOverOne.assembled}}]\label{rel:dirichlet}
+The values $L(n,\chi)$, for $n\ge2$ and $\chi$ a primitive Dirichlet character with $\chi(-1)=(-1)^{n-1}$, are algebraically independent over the field $F_1$ generated over $\Qbar$ by the periods of $1$-motives.
+\end{theorem}
+
+\begin{theorem}[{\cite{Repo}; \texttt{logField\_le\_F1}, \texttt{tatePeriod\_mem\_iff\_pi}}]\label{rel:F1}
+$\pi$ and the logarithms of nonzero algebraic numbers lie in $F_1$.
+\end{theorem}
+
+The statements of Theorems~\ref{rel:approx} and~\ref{rel:logs} are fixed by challenge files published with the release, which a comparator tool checks against the compiled theorems. Theorem~\ref{rel:dirichlet} has no challenge file. We found no proof in prose of Theorems~\ref{rel:approx} and~\ref{rel:dirichlet} among the five released preprints; the Lean documentation of Theorem~\ref{rel:dirichlet} refers to a theorem label that does not occur in them. The Lean proof of Theorem~\ref{thm:exponent} uses a fifth theorem of the release, \texttt{DirichletCurve.\allowbreak assemblyStep}, which places the Dirichlet $L$-values of the family of Theorem~\ref{rel:dirichlet} in $\mathcal F$, in place of Proposition~\ref{prop:member} below; we found no proof in prose of it either. The family of Theorem~\ref{rel:dirichlet} contains $G=L(2,\chi_{-4})$, the value at $2$ of the character modulo $4$, and $\zeta(3)=L(3,\mathbf 1)$, the value at $3$ of the trivial character, which is primitive of conductor $1$.
+
+\section{Proof of Theorem~\ref{thm:exponent}}\label{sec:exponent}
+
+By Theorem~\ref{rel:approx}, it is enough to show that $G$ lies in the field $\mathcal F$. Proposition~\ref{prop:member} does this with an explicit path on the projective line minus $0$ and $1$.
+
+\begin{proposition}\label{prop:member}
+$G\in\mathcal{F}$.
+\end{proposition}
+
+\begin{proof}
+On the curve $\mathbb{G}_m$ the loop $s\mapsto e^{2\pi i s}$, with endpoints $1$, gives $\int\omega_0=2\pi i$, and the segment from $1$ to $2$ gives $\log2$. On the curve $\mathbb{A}^1\setminus\{0,1\}$ take the segment $\sigma$ from $\tfrac12$ to $i$, which avoids $0$ and $1$. Since $-\log(1-t)=\log2+\int_{1/2}^t\omega_1$ and $\Li_2(\tfrac12)=\pi^2/12-(\log2)^2/2$,
+\[
+  \Li_2(i)=\frac{\pi^2}{12}-\frac{(\log 2)^2}{2}+\log 2\int_\sigma\omega_0+\int_\sigma\omega_1\omega_0 ,
+\]
+with $\omega_1$ the inner form. By \eqref{eq:li2i}, $G=-i\bigl(\Li_2(i)+\pi^2/48\bigr)$, a polynomial over $\Q(i)$ in elements of $\mathcal{F}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exponent}]
+$G$ is real and irrational \cite{OAIcat}, and $G\in\mathcal F$ by Proposition~\ref{prop:member}. By Theorem~\ref{rel:approx}, $\mu(G)=2$.
+\end{proof}
+
+The Lean form of Theorem~\ref{rel:approx} counts denominators rather than pairs. The following lemma shows that the two give the same exponent, so that the formal statement of Appendix~A is Theorem~\ref{thm:exponent}.
+
+\begin{lemma}\label{lem:mudef}
+Let $x$ be an irrational real number and $w$ a real number. The following are equivalent:
+\begin{enumerate}
+\item there are infinitely many pairs of integers $(p,q)$ with $q\ge1$ and $0<|x-p/q|<q^{-w}$;
+\item there are infinitely many positive integers $n$ for which some integer $m$ satisfies $x\ne m/n$ and $|x-m/n|<n^{-w}$.
+\end{enumerate}
+Consequently the irrationality exponent of $x$, the supremum of the real numbers $w$ satisfying (1), equals the supremum of the real numbers $w$ satisfying (2), which is the quantity in the formal statement.
+\end{lemma}
+
+\begin{proof}
+If $w\le0$, both conditions hold: for every $n\ge1$ the integer $m=\lfloor nx\rfloor$ satisfies $0<|x-m/n|<1\le n^{-w}$, since $x$ is irrational. Let $w>0$. If (2) holds, the pairs $(m,n)$ obtained for distinct $n$ are distinct, so (1) holds. If (1) holds, every pair satisfies $|x-p/q|<1$, and for a fixed $q$ at most $2q+1$ integers $p$ do, so the pairs involve infinitely many denominators $q$, and (2) holds. The two sets of exponents are therefore equal, and so are their suprema.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:formal}}\label{sec:formal}
+
+The proof is a tower argument. By Theorems~\ref{rel:logs} and~\ref{rel:F1}, $\pi$ and $\log2$ are algebraically independent over $\Qbar$ and lie in $F_1$; by Theorem~\ref{rel:dirichlet}, $G$ is transcendental over $F_1$. Adjoining $G$ to $\Qbar(\pi,\log2)$ therefore raises the transcendence degree from two to three.
+
+\begin{proof}[Proof of Theorem~\ref{thm:formal}]
+By Theorem~\ref{rel:F1}, $\pi$ and $\log2$ lie in $F_1$, so $\Qbar(\pi,\log2)\subseteq F_1$. By Theorem~\ref{rel:dirichlet}, $G$ is transcendental over $F_1$, hence over $\Qbar(\pi,\log2)$. Let $P$ be a polynomial over $\Qbar$ in three variables with $P(\pi,\log2,G)=0$, and write $P=\sum_kc_k(X,Y)Z^k$. Then $\sum_kc_k(\pi,\log2)G^k=0$ is a polynomial relation for $G$ over $\Qbar(\pi,\log2)$, so $c_k(\pi,\log2)=0$ for every $k$. By Theorem~\ref{rel:logs}, $\pi$ and $\log2$ are algebraically independent over $\Qbar$, so every $c_k$ is zero, and $P=0$.
+
+For the second statement, Theorem~\ref{rel:dirichlet} says that $G$ and $\zeta(3)$ are algebraically independent over $F_1$. The same argument, with polynomials in the two variables $Z,W$ for $G$ and $\zeta(3)$ in place of the powers of $Z$, shows that $\pi$, $\log2$, $G$ and $\zeta(3)$ are algebraically independent over $\Qbar$.
+\end{proof}
+
+\section{A proof under two hypotheses}\label{sec:conditional}
+
+The proof of Theorem~\ref{thm:formal} depends on Theorem~\ref{rel:dirichlet}, for which no proof in prose is available. This section proves the independence of $\pi$, $\log2$ and $G$ without it, assuming instead Hypotheses~\ref{h:orbit} and~\ref{h:system} of Section~\ref{sec:hyp}.
+
+\begin{theorem}[conditional]\label{thm:main}
+Assume Hypotheses~\ref{h:orbit} and~\ref{h:system}. Then $\pi$, $\log 2$ and $G$ are algebraically independent over $\Qbar$.
+\end{theorem}
+
+The proof has four steps. Section~\ref{sec:periods} introduces the motive $V$ of paths from the tangential base point at $0$ to $i$ and shows that its periods lie in $\Qbar(\pi,\log2,G)$. Section~\ref{sec:hyp} states the two hypotheses. Sections~\ref{sec:classes} to~\ref{sec:density} show that the Galois image attached to $V$ has dimension three. Section~\ref{sec:end} combines these with the bound of Hypothesis~\ref{h:orbit}.
+
+\subsection{The path torsor and its periods}\label{sec:periods}
+
+Let $F=\Q(i)$, $\mathcal{O}=\Z[i,\tfrac12]$, and $X=\mathbb{P}^1\setminus\{0,1,\infty\}$ over $F$, with the forms $\omega_0=dt/t$ and $\omega_1=dt/(1-t)$. Let $\vec 0$ be the tangential base point at $0$ with tangent vector $1$, and let $\Pi=\Pi(i,\vec 0)$ be the motivic torsor of paths from $\vec 0$ to the point $i\in X(F)$ in the sense of Deligne and Goncharov \cite[\S\S3--5]{DG}. The points $0,1,\infty,i$ stay distinct modulo every prime of $\Z[i]$ not dividing $2$ (and $i\equiv1$ only modulo $1+i$), so the motives below lie in the category $\MT(\mathcal{O})$ of mixed Tate motives over $\mathcal{O}$ \cite[\S\S1.4--1.7, 4]{DG}.
+
+\begin{definition}\label{def:V}
+$V$ is the motive of functions of length at most two on $\Pi$, that is, the weight-truncation $W_4\mathcal{O}(\Pi)$ in the notation of \cite[\S\S3.11--3.13]{DG}. It is an object of $\MT(\mathcal{O})$, with weight graded pieces $\Q(0)$, $\Q(-1)^{2}$ and $\Q(-2)^{4}$.
+\end{definition}
+
+The de Rham realization of $V$ has the basis of words of length at most two in $\omega_0,\omega_1$. The Betti realization is dual to the span of paths from $\vec 0$ to $i$ modulo the third power of the augmentation ideal. The comparison pairs a path $\gamma$ with a word through Chen's iterated integrals, regularized at the tangential base point.
+
+\begin{lemma}\label{lem:field}
+Let $c_V$ be the matrix of the comparison isomorphism of $V$ in rational Betti and algebraic de Rham bases. Then $\Qbar(c_V)\subseteq\Qbar(\pi,\log2,G)$.
+\end{lemma}
+
+\begin{proof}
+Every Betti path from $\vec0$ to $i$ is the straight segment $\gamma$ followed by a product of loops based at $\vec 0$. By the composition formula for iterated integrals, the integral of a word of length at most two along such a path is a polynomial with rational coefficients in the integrals along $\gamma$ and along the loops of words of length at most two. The loop integrals of length at most two are as follows. Around $0$, the words $\omega_0$ and $\omega_0\omega_0$ give $2\pi i$ and $(2\pi i)^2/2$, and the other words give $0$. Around $1$, the loop is the straight path to a point near $1$, a small circle and the way back; by the composition formula and the shuffle relation the mixed words give $0$ in the limit, and $\omega_1$, $\omega_1\omega_1$ give $-2\pi i$ and $(-2\pi i)^2/2$ (the contribution of the Drinfeld associator starts in length three). All of these lie in $\Q(\pi i)$. Along $\gamma$, with regularization at $\vec0$,
+\[
+  \int_\gamma\omega_0=\log i=\frac{i\pi}{2},\qquad
+  \int_\gamma\omega_1=-\log(1-i)=-\tfrac12\log2+\frac{i\pi}{4},\qquad
+  \int_\gamma\omega_1\omega_0=\Li_2(i),
+\]
+the words $\omega_0\omega_0$ and $\omega_1\omega_1$ give half the squares of the first two integrals, and $\int_\gamma\omega_0\omega_1$ is fixed by the shuffle relation $\int_\gamma\omega_0\omega_1+\int_\gamma\omega_1\omega_0=\int_\gamma\omega_0\int_\gamma\omega_1$. By \eqref{eq:li2i} all these numbers lie in $\Qbar(\pi,\log2,G)$.
+\end{proof}
+
+\subsection{Hypotheses}\label{sec:hyp}
+
+Both hypotheses refer to preprints of the release \cite{Repo}: \emph{Monodromy and algebraic relations among periods} \cite{Mono} and \emph{Algebraic independence of odd zeta values} \cite{OddZ}.
+
+\begin{hypothesis}[period orbit bound]\label{h:orbit}
+The theorem \emph{Period orbit bound} of \cite{Mono} holds as stated: for a compatibly presented system $U$ at a number field point, with Betti to de Rham comparison $c_U$, the identity component of the Zariski closure of the dyadic Galois image is defined over $\Q$ in the Betti marking, and, writing $G_U$ for this group, $\trdeg_{\Qbar}\Qbar(c_U)\ge\dim G_U$.
+\end{hypothesis}
+
+\begin{hypothesis}[presentation of the path torsor]\label{h:system}
+The motive $V$ of Definition~\ref{def:V}, with its Betti, de Rham and $2$-adic realizations, is a compatibly presented system at a number field point in the sense of \cite[Sec.~``Mixed cohomology at a cusp'']{Mono}, and its $2$-adic realization respects the motivic tensor structure and the motivic morphisms.
+\end{hypothesis}
+
+\begin{remark}\label{rem:system}
+Hypothesis~\ref{h:system} is proved in \cite[Sec.~3]{OddZ} for the torsors of paths of bounded length on $\mathbb{A}^1\setminus\{0,1\}$ between ordinary points defined over $\Q$, and then for the tangential endpoints by an explicit reduction (Beilinson's construction of truncated path torsors by relative cohomology, followed by a suspension that removes the crossings of the boundary divisor). The construction is geometric, and the \'etale lemma used there \cite[Lemma on \'etale realization]{OddZ} is stated over an arbitrary number field. For $V$ one needs the same construction with the ordinary endpoint $i\in X(\Q(i))$ and the tangential base point $\vec0$. We have not checked this step in detail; it is the reason for stating Hypothesis~\ref{h:system} separately.
+\end{remark}
+
+We also use one further statement of \cite{OddZ}.
+
+\begin{lemma}[after {\cite[Lemma ``Injectivity on extensions'']{OddZ}}]\label{lem:inj}
+Let $F_0=\Q(i)$ and $n\ge2$. The $2$-adic realization map
+\[
+  \Ext^1_{\MT(F_0)}(\Q(0),\Q(n))\otimes_{\Q}\Q_2\longrightarrow H^1(F_0,\Q_2(n))
+\]
+is injective.
+\end{lemma}
+
+\begin{proof}
+The cited lemma is stated for the extension groups of the subcategory generated by the motives of \cite{OddZ}, after base change to $F_0=\Q(i)$. Its proof first maps independent rational extension classes to independent elements of $B=H^1_{\rm mot}(F_0,\Z(n))\otimes\Q$, and then proves that independent elements of $B$ have independent $2$-adic realizations. The second step uses only the injection $B/2^aB\hookrightarrow H^1(F_0,\Z/2^a(n))$ for every $a$, which comes from the coefficient sequence and the Beilinson--Lichtenbaum comparison (a consequence of the norm residue theorem of Rost and Voevodsky), and the finite generation of $H^1_{\rm mot}(F_0,\Z(n))$, a subquotient of the finitely generated group $K_{2n-1}(F_0)$ by Quillen's theorems. It therefore applies to the whole group $\Ext^1_{\MT(F_0)}(\Q(0),\Q(n))=H^1_{\rm mot}(F_0,\Q(n))$.
+\end{proof}
+
+\subsection{Extension classes}\label{sec:classes}
+By \cite[\S\S1.6--1.7]{DG}, $\Ext^1_{\MT(\mathcal{O})}(\Q(0),\Q(1))=\mathcal{O}^\times\otimes\Q$, of dimension one and spanned by the class of $1-i$ (the units of $\mathcal{O}$ are $i^a(1-i)^b$, and $(1-i)^2=-2i$), and $\Ext^1_{\MT(\mathcal{O})}(\Q(0),\Q(2))=K_3(F)\otimes\Q$, of dimension $r_2(F)=1$ by Borel's theorem; these groups are the same in $\MT(F)$ for $n=2$, and $\Ext^2$ vanishes.
+
+\begin{lemma}\label{lem:classes}
+\begin{enumerate}
+\item The class of $1-i$ in $\mathcal{O}^\times\otimes\Q$ is nonzero.
+\item The motivic dilogarithm class $\{i\}_2\in K_3(F)\otimes\Q$, the class of the element $[i]$ of the Bloch group of $F$, is nonzero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $1-i$ has absolute value $\sqrt2$, so it is not a root of unity. (2) The Borel regulator of $\{i\}_2$ is, up to a nonzero rational factor, the Bloch--Wigner dilogarithm $D(i)=\operatorname{Im}\Li_2(i)+\arg(1-i)\log|i|=G$ \cite[\S\S1--2]{Gon}, \cite{Zag}. Since $G\neq0$, the class is nonzero.
+\end{proof}
+
+\subsection{The motivic group of $V$}
+Let $H$ be the image in $\mathrm{GL}(\omega(V))$ of the motivic Galois group of $\MT(\mathcal{O})$ for the de Rham fiber functor $\omega$, and $U\subset H$ the image of its unipotent radical. The grading of $\omega$ by weight gives a cocharacter $\Gm\to H$, and $H=\Gm\ltimes U$ because $V$ contains Tate objects of different weights. The Lie algebra of the motivic unipotent group of $\MT(\mathcal{O})$ is a free graded Lie algebra with one generator in degree $-n$ for each element of a basis of $\Ext^1_{\MT(\mathcal{O})}(\Q(0),\Q(n))^\vee$ \cite[\S\S1.6, 2.3]{DG}; by the dimensions above it has one generator $\epsilon_1$ in degree $-1$ (dual to the class of $1-i$) and one generator $\epsilon_2$ in degree $-2$.
+
+\begin{lemma}\label{lem:H}
+$\operatorname{Lie}U$ is spanned by the images $e_1,e_2$ of $\epsilon_1,\epsilon_2$, both nonzero; in particular $U$ is abelian and $\dim H=3$.
+\end{lemma}
+
+\begin{proof}
+An element of degree $-k$ lowers the weight by $2k$, and the weights of $V$ lie in $\{0,2,4\}$, so elements of degree $\le-3$ act by zero. In degree $-2$ the free Lie algebra is spanned by $\epsilon_2$ and $[\epsilon_1,\epsilon_1]=0$, so the image of the Lie algebra is spanned by $e_1$ and $e_2$, and $[e_1,e_2]$, of degree $-3$, is zero. The generator $\epsilon_1$ acts nontrivially because the subobject $W_2V$ of functions of length at most one is the extension of $\Q(0)$ by $\Q(-1)^2$ whose classes in $\mathcal{O}^\times\otimes\Q$ are those of $i$ and of $1-i$, and the second is nonzero by Lemma~\ref{lem:classes}(1). The generator $\epsilon_2$ acts nontrivially because the image of the motivic period $\Li_2^{\mathfrak m}(i)=\int^{\mathfrak m}_\gamma\omega_1\omega_0$, a matrix coefficient of $V$, in the indecomposable quotient of weight two of the motivic periods is the Bloch group class $\{i\}_2\in K_3(F)\otimes\Q$ \cite[\S\S1.3, 2]{Gon}, nonzero by Lemma~\ref{lem:classes}(2). Hence $\dim U=2$ and $\dim H=3$.
+\end{proof}
+
+\subsection{Density of the dyadic Galois image}\label{sec:density}
+Let $D\subseteq H_{\Q_2}$ be the Zariski closure of the image of $\operatorname{Gal}(\Qbar/F)$ acting on $\omega_B(V)\otimes\Q_2$ through the $2$-adic realization and Betti--\'etale comparison; by Hypothesis~\ref{h:system} the action respects the tensor structure, so $D$ is contained in $H_{\Q_2}$.
+
+\begin{proposition}\label{prop:dense}
+$D^\circ=H_{\Q_2}$. In particular the group $G_V$ of Hypothesis~\ref{h:orbit} has dimension $3$.
+\end{proposition}
+
+\begin{proof}
+We follow the argument of \cite[Proposition on density]{OddZ}. The cyclotomic character has infinite image, so $D$ maps onto $\Gm$. Then $D^\circ\cap U_{\Q_2}$ is a subspace of the abelian group $U_{\Q_2}\cong\Q_2 e_1\oplus\Q_2 e_2$ stable under the torus, which acts on $e_1$ and $e_2$ through distinct characters. If it were proper it would be contained in $\Q_2e_1$ or in $\Q_2e_2$. We use that a connected subgroup of $\Gm\ltimes\mathbb{G}_a$ (with $\Gm$ acting on $\mathbb{G}_a$ by a nontrivial character) that maps onto $\Gm$ and meets $\mathbb{G}_a$ trivially is a maximal torus, hence conjugate to $\Gm$ by an element of $\mathbb{G}_a$; the corresponding extension of representations then splits. Each line $\Q_2e_j$ is stable under the torus and, $U$ being abelian, normal in $H_{\Q_2}$. If $D^\circ\cap U_{\Q_2}\subseteq\Q_2e_2$, consider the action on the subobject $W_2V$ of functions of length at most one, on which $e_2$ acts by zero: there the image of $D^\circ$ maps onto $\Gm$ and meets the unipotent part trivially, so for an open subgroup $\operatorname{Gal}(\Qbar/F')$ the extension class of $W_2V$ restricted to $F'$ vanishes, so the Kummer class of $1-i$ in $H^1(F',\Q_2(1))$ vanishes, which is false because $1-i$ is not a root of unity and the Kummer map $F'^\times\otimes\Q_2\to H^1(F',\Q_2(1))$ is injective. If $D^\circ\cap U_{\Q_2}\subseteq\Q_2e_1$, the image of $D^\circ$ in $H_{\Q_2}/\exp(\Q_2e_1)\cong\Gm\ltimes\Q_2e_2$ maps onto $\Gm$ and meets $\Q_2e_2$ trivially, so for an open subgroup $\operatorname{Gal}(\Qbar/F')$ the component of the Galois cocycle along $e_2$ is a coboundary, and the $2$-adic realization of the extension class dual to $\epsilon_2$, a nonzero multiple of $\{i\}_2$, vanishes in $H^1(F',\Q_2(2))$; restriction followed by corestriction is multiplication by $[F':F]$ on $H^1(F,\Q_2(2))$, so it vanishes in $H^1(F,\Q_2(2))$, contradicting Lemmas~\ref{lem:inj} and~\ref{lem:classes}(2). Hence $D^\circ\supseteq U_{\Q_2}$ and $D^\circ$ maps onto $\Gm$, so $D^\circ=H_{\Q_2}$, of dimension $3$ by Lemma~\ref{lem:H}.
+\end{proof}
+
+\subsection{End of the proof}\label{sec:end}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Hypothesis~\ref{h:system}, $V$ is a compatibly presented system at the number field point $i$ of $X$ over $F$. By Hypothesis~\ref{h:orbit} and Proposition~\ref{prop:dense}, $\trdeg_{\Qbar}\Qbar(c_V)\ge3$. By Lemma~\ref{lem:field}, $\trdeg_{\Qbar}\Qbar(\pi,\log2,G)\ge\trdeg_{\Qbar}\Qbar(c_V)\ge3$. A field generated over $\Qbar$ by three elements has transcendence degree at most three, with equality exactly when the three elements are algebraically independent.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+Two remarks on the scope of the results.
+
+
+\begin{remark}
+The same argument with the endpoint $i$ replaced by another algebraic point $z$ of $X$ gives the analogous statement for $\pi$, the logarithms of the units that occur and $D(z)$, the Bloch--Wigner dilogarithm of $z$, whenever the corresponding classes are not zero. We have not pursued this.
+\end{remark}
+
+\begin{remark}
+Theorem~\ref{thm:main} and the theorems of Section~\ref{sec:release} depend on preprints and formal results that have not been refereed. Hypothesis~\ref{h:orbit} depends in turn on the foundational preprints of the same release. The release's description of its Lean formalization \cite{Scope} states that the formal statements do not cover the general tensor bounds, the adelic comparison of Hodge filtrations or the monodromy theorem for period relations.
+\end{remark}
+
+
+\section{Conclusion}\label{sec:conclusion}
+
+We proved that the irrationality exponent of Catalan's constant is two and that $\pi$, $\log2$ and $G$ are algebraically independent over $\Qbar$, together with $\zeta(3)$; in particular $G$ is transcendental and $G/\pi^2$ is irrational. These proofs are deductions from four theorems on periods released by OpenAI on 12 December 2026, which are formalized in Lean and checked by its kernel. We formalized the deductions as well and checked them inside the release, with the standard axioms only; the formal proof of Theorem~\ref{thm:exponent} uses a fifth released theorem, which places Dirichlet $L$-values in $\mathcal F$, in place of Proposition~\ref{prop:member} (Appendix~A).
+
+The written arguments are therefore complete only relative to the released theorems. Two of them, the approximation theorem used for Theorem~\ref{thm:exponent} and the independence of Dirichlet $L$-values used for Theorem~\ref{thm:formal}, have no published proof in prose. For the independence of $\pi$, $\log2$ and $G$ we gave a second proof that does not use the theorem on Dirichlet $L$-values; it assumes instead the lower bound for the transcendence degree of periods stated in \cite{Mono} and the extension of a construction of \cite{OddZ} to the point $i$.
+
+Three questions remain open. The first is a proof in prose of the two released theorems, or at least of the two special cases used here: that $G$ is transcendental over the field of periods of $1$-motives, and that the irrational real elements of $\mathcal F$ have exponent two. The second is the verification of Hypotheses~\ref{h:orbit} and~\ref{h:system}, which would make the proof of Section~\ref{sec:conditional} independent of the formal theorems. The third concerns effectiveness: the formal proof of Theorem~\ref{thm:exponent} gives no explicit constant $c$ with $|G-p/q|>c\,q^{-2-\varepsilon}$, while the determinant methods cited in the introduction give explicit, if large, exponents.
+
+\section*{Code and data}
+\sloppy
+The Lean file, the change to the release, the build scripts and the record of the build are in the folder \texttt{independence} of the repository \url{https://github.com/MarcosCarreira/catalan-designs}.
+
+\section*{Acknowledgement}
+This paper was prepared with the assistance of Claude (Anthropic), which drafted the argument and the text from the author's instructions and from the cited preprints. The Lean build was run by the author on a rented cloud machine; its record is in the repository above. The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{DG} P.~Deligne and A.~B.~Goncharov, Groupes fondamentaux motiviques de Tate mixte, \emph{Ann. Sci. \'Ec. Norm. Sup.} (4) 38 (2005), 1--56.
+\bibitem{Gon} A.~B.~Goncharov, Polylogarithms in arithmetic and geometry, \emph{Proceedings of the ICM, Z\"urich 1994}, Birkh\"auser, 1995, 374--387.
+\bibitem{Mono} OpenAI, Monodromy and algebraic relations among periods, preprint, 11 December 2026, \url{https://github.com/openai/math}.
+\bibitem{OddZ} OpenAI, Algebraic independence of odd zeta values, preprint, 11 December 2026, \url{https://github.com/openai/math}.
+\bibitem{OAIcat} OpenAI, Catalan's constant is irrational, preprint, 24 September 2026, \url{https://github.com/openai/math}.
+\bibitem{Scope} OpenAI, Lean formalization, scope page \texttt{lean/docs/382.md} and comparator challenge \texttt{CurvePeriodApproximation}, \url{https://github.com/openai/math}, accessed 13 December 2026.
+\bibitem{Repo} OpenAI, repository \texttt{openai/math}, release of 12 December 2026 (preprints dated 11 December 2026 and the folder \texttt{lean/}), \url{https://github.com/openai/math}.
+\bibitem{Zag} D.~Zagier, The dilogarithm function, in \emph{Frontiers in Number Theory, Physics, and Geometry II}, Springer, 2007, 3--65.
+\bibitem{Jha} R.~K.~Jha, A finite irrationality measure for Catalan's constant, preprint, Zenodo, 8 October 2026, doi:10.5281/zenodo.23237269.
+\bibitem{Litsey} S.~Litsey, An irrationality measure for Catalan's constant, preprint, 10 October 2026, with a Lean formalization, \url{https://github.com/slitsey/catalan-irrationality-measure}.
+\bibitem{LitseyB} S.~Litsey, An irrationality measure for Catalan's constant, paper and Lean formalization, \url{https://github.com/slitsey/catalan-irrationality-measure}, commits \texttt{65cfcc2} (bound $295$) and \texttt{79135da} (bound $270$), November 2026.
+\bibitem{MCSC} M.~Costa Santos Carreira, General designs and an irrationality exponent for Catalan's constant, version 3, preprint, Zenodo, 7 November 2026, doi:10.5281/zenodo.24042950.
+\end{thebibliography}
+
+\clearpage
+\section*{Appendices}
+
+\subsection*{Appendix A. The Lean formalization}
+Our file \texttt{CatalanExponent.lean} contains the deduction of Section~\ref{sec:formal} and a proof of Theorem~\ref{thm:exponent}. It is compiled inside the folder \texttt{lean/} of the release, with the Lean version and dependencies the release pins, and imports the modules of the release that contain Theorems~\ref{rel:approx}--\ref{rel:F1}. Its statements use only notions of Mathlib, so they can be read without the definitions of the release:
+\begin{itemize}
+\item \texttt{catalan\_irrationality\_exponent}: with $G$ defined by its series, the supremum, over the real numbers $w$ for which there are infinitely many positive integers $n$ and integers $m$ with $G\ne m/n$ and $|G-m/n|<n^{-w}$, is $2$; by Lemma~\ref{lem:mudef} this is Theorem~\ref{thm:exponent};
+\item \texttt{G\_hasSum}: the series defining $G$ converges absolutely to $G$, so the Lean sum is the usual sum;
+\item \texttt{pi\_log2\_G\_algebraicIndependent} and \texttt{pi\_log2\_G\_zeta3\_algebraicIndependent}: the families $(\pi,\log2,G)$ and $(\pi,\log2,G,\zeta(3))$ of complex numbers are algebraically independent over the algebraic closure of $\Q$ in $\C$; this is Theorem~\ref{thm:formal}.
+\end{itemize}
+The proof of Theorem~\ref{thm:formal} follows Section~\ref{sec:formal}, with Mathlib's lemma \texttt{AlgebraicIndependent.\allowbreak sumElim\_of\_tower} for the tower argument. The proof of Theorem~\ref{thm:exponent} differs from Section~\ref{sec:exponent} in one step: membership of $G$ in $\mathcal F$ comes from the release theorem \texttt{DirichletCurve.\allowbreak assemblyStep}, which places the Dirichlet $L$-values of its family in that field and has no proof in prose among the preprints; Proposition~\ref{prop:member} is not formalized. To apply Theorem~\ref{rel:logs}, the file switches off one instance on $\C$, as the release's challenge file does; it then switches the instance back on and checks that the theorem, stated again with Mathlib's default instances, is the same statement.
+
+On 14 December 2026 we built the $4758$ modules of the release that the file imports and compiled the file. The release was used unchanged except for one file: from \texttt{Deep/\allowbreak Absolute/\allowbreak PPOmegaAction.lean} we removed three lemmas, \texttt{trunc\_preserves}, \texttt{rg\_toTrunc\_cut} and \texttt{snTruncate\_zero}, which no other declaration of the release uses; a build that succeeds without them confirms that nothing depends on them. Two of them allow twenty times Lean's default amount of work, and their checks did not fit in $247$ GB of memory. With this change the build took about three hours on a $32$-core machine, and its largest module needed about $115$ GB of memory. Lean reports that each of the statements above depends on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. The kernel checker \texttt{leanchecker}, which replays declarations through Lean's kernel independently of the compiler, accepted our file, the modified module \texttt{Deep.\allowbreak Absolute.\allowbreak PPOmegaAction}, and the module \texttt{Deep.\allowbreak Absolute.\allowbreak PPProjective}, whose kernel check is the largest of the build. The stronger mode \texttt{leanchecker --fresh}, which also replays every module that the file imports from scratch, on one core, was started on our file and stopped at its limit of $120$ minutes without a result.
+
+We also scanned the Lean sources of the release as text. The module containing \texttt{irrationality\_exponent} imports $951$ modules of the release (about $282{,}000$ lines) besides Mathlib. After comments are removed, they contain no \texttt{sorry}, \texttt{admit}, \texttt{axiom} declaration, \texttt{native\_decide}, \texttt{implemented\_by}, \texttt{extern}, \texttt{opaque} or \texttt{unsafe}. Four modules define tactics; the proof terms these tactics produce are checked by Lean's kernel like any other. The release's comparator, which checks that the compiled statement and definitions match the challenge file, did not run in our environment because of a version mismatch of its tools; compared by hand, the definitions of the iterated integral and of the field, the notation for the algebraic numbers and the statement of \texttt{irrationality\_exponent} are identical in the challenge file and in the module.
+
+
+The Lean file, the change to the release, the build scripts and the record of the build are in the repository given under Code and data.
+
+
+\end{document}

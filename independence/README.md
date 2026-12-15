@@ -1,8 +1,11 @@
 # independence: algebraic independence of pi, log 2 and Catalan's constant
 
 Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
-(`independence/paper/catalan_G_independence_20261214.pdf`, 14 December 2026), archived on Zenodo:
-doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244).
+(`independence/paper/catalan_G_independence_v2_20261214.pdf`, version 2; version 1 is
+`independence/paper/catalan_G_independence_20261214.pdf`, 14 December 2026), archived on Zenodo:
+doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244). Version 2 changes the wording of the
+abstract and the description of the Lean proof of the irrationality exponent; the mathematics and the Lean file
+are unchanged.
 
 The paper deduces two results from theorems of OpenAI's release of 12 December 2026
 (<https://github.com/openai/math>), and the deductions were checked inside the Lean formalization of that release:
@@ -16,7 +19,10 @@ The final Lean statements use only Mathlib notions and our definition of G by it
 theorems of the release. Two of them have no prose proof in the release's preprints: `irrationality_exponent`
 (irrational real numbers in the field of iterated integrals on curves have irrationality exponent 2), which has a
 challenge file, and `MixedTate.DirichletOverOne.assembled` (algebraic independence of a family of Dirichlet
-L-values over the field of periods of 1-motives), which has none. Section 6 of the paper gives a second proof of
+L-values over the field of periods of 1-motives), which has none. The Lean proof that G lies in that field of iterated integrals uses a third release theorem,
+`MixedTate.DirichletCurve.assemblyStep` (the Dirichlet L-values of the family lie in that field), in place of the
+explicit integral of Proposition 8 of the paper, which is not formalized; we found no prose proof of it either.
+Section 6 of the paper gives a second proof of
 the independence of pi, log 2 and G that does not use the second and assumes instead two hypotheses stated there.
 See Sections 3-5 and Appendix A of the paper and `docs/MATH_LEAN_MAP.md`.
 
@@ -55,7 +61,7 @@ OpenAI's `lean/` folder is licensed under the Apache License 2.0; the diff is a 
 
 | Path | Content |
 |---|---|
-| `paper/` | `catalan_G_independence_20261214.tex` and `.pdf` |
+| `paper/` | `catalan_G_independence_v2_20261214.tex` and `.pdf` (version 2, current); `catalan_G_independence_20261214.tex` and `.pdf` (version 1) |
 | `lean/CatalanExponent.lean` | our Lean file (compiled inside the release's `lean/` folder) |
 | `lean/PPOmegaAction.diff` | the change to the release |
 | `scripts/cloud_check.sh` | first setup on a fresh Ubuntu 24.04 server: packages, Lean installer, the release's `lean/` folder, `lake update`, Mathlib cache |
