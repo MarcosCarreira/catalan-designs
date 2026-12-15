@@ -14,7 +14,7 @@ Archived on Zenodo (the first DOI of each line resolves to the latest version):
 
 - *General designs and an irrationality exponent for Catalan's constant*: doi:10.5281/zenodo.23326324 (v1: 10.5281/zenodo.23326325; v2: 10.5281/zenodo.23532239; v3: 10.5281/zenodo.24042950)
 - *Determinant constructions for the Dirichlet beta value at four*: doi:10.5281/zenodo.23326646 (v1: 10.5281/zenodo.23326647)
-- *Algebraic independence of pi, log 2 and Catalan's constant*: doi:10.5281/zenodo.25212243 (v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074; folder `independence/`)
+- *Algebraic independence of pi, log 2 and Catalan's constant*: doi:10.5281/zenodo.25212243 (v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074; v4: 10.5281/zenodo.25260018; folder `independence/`)
 
 The preprint is OpenAI, *Catalan's constant is irrational*, 24 September 2026:
 <https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf>.
@@ -100,9 +100,9 @@ paper. Version 2 of the paper (`independence/paper/catalan_G_independence_v2_202
 abstract with the dependence on the released theorems; version 3 (`independence/paper/catalan_G_independence_v3_20261214`)
 cites the similar papers and proofs found when publishing. The mathematics is unchanged. Version 4
 (`independence/paper/catalan_G_independence_v4_20261215`, 15 December 2026) adds a proof in prose that G is
-transcendental over the field of periods of 1-motives, assuming three results of the released preprints. Section 6 of the paper gives a second proof of the independence of pi, log 2 and G that
-does not use the release theorem on Dirichlet L-values and assumes instead two hypotheses stated there. The note
-above bounds mu(G) from above with explicit constants; Theorem 1 gives the exact value by a different method,
+transcendental over the field of periods of 1-motives, assuming three results of the released preprints; Proposition 4.13 of version 4 gives a second proof of the independence of pi, log 2 and G that
+does not use the release theorem on Dirichlet L-values and assumes instead two of these results (Theorems A and B of the paper). The note
+above bounds mu(G) from above with explicit constants; the paper's theorem mu(G) = 2 (Theorem 1.3 in version 4) gives the exact value by a different method,
 without an explicit constant.
 
 ## Layout

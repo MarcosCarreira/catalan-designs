@@ -5,7 +5,7 @@ Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
 of 14 December 2026, are `independence/paper/catalan_G_independence_v3_20261214.pdf`,
 `independence/paper/catalan_G_independence_v2_20261214.pdf` and `independence/paper/catalan_G_independence_20261214.pdf`),
 archived on Zenodo:
-doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074). Version 2 changes the wording of the
+doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074; v4: 10.5281/zenodo.25260018). Version 2 changes the wording of the
 abstract and the description of the Lean proof of the irrationality exponent. Version 3 adds the similar papers and
 proofs we found when publishing (Lean developments and preprints that derive the transcendence of G or the
 independence of pi, log 2 and G from the same release, and a conditional proof close to Section 6), earlier work
