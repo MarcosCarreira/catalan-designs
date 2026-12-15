@@ -1,11 +1,14 @@
 # independence: algebraic independence of pi, log 2 and Catalan's constant
 
 Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
-(`independence/paper/catalan_G_independence_v2_20261214.pdf`, version 2; version 1 is
-`independence/paper/catalan_G_independence_20261214.pdf`, 14 December 2026), archived on Zenodo:
+(`independence/paper/catalan_G_independence_v3_20261214.pdf`, version 3; versions 2 and 1 are
+`independence/paper/catalan_G_independence_v2_20261214.pdf` and `independence/paper/catalan_G_independence_20261214.pdf`,
+14 December 2026), archived on Zenodo:
 doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710). Version 2 changes the wording of the
-abstract and the description of the Lean proof of the irrationality exponent; the mathematics and the Lean file
-are unchanged.
+abstract and the description of the Lean proof of the irrationality exponent. Version 3 adds the similar papers and
+proofs we found when publishing (Lean developments and preprints that derive the transcendence of G or the
+independence of pi, log 2 and G from the same release, and a conditional proof close to Section 6), earlier work
+on G, and the count of the release's preprints. In both, the mathematics and the Lean file are unchanged.
 
 The paper deduces two results from theorems of OpenAI's release of 12 December 2026
 (<https://github.com/openai/math>), and the deductions were checked inside the Lean formalization of that release:
@@ -61,7 +64,7 @@ OpenAI's `lean/` folder is licensed under the Apache License 2.0; the diff is a 
 
 | Path | Content |
 |---|---|
-| `paper/` | `catalan_G_independence_v2_20261214.tex` and `.pdf` (version 2, current); `catalan_G_independence_20261214.tex` and `.pdf` (version 1) |
+| `paper/` | `catalan_G_independence_v3_20261214.tex` and `.pdf` (version 3, current); `catalan_G_independence_v2_20261214.tex` and `.pdf` (version 2); `catalan_G_independence_20261214.tex` and `.pdf` (version 1) |
 | `lean/CatalanExponent.lean` | our Lean file (compiled inside the release's `lean/` folder) |
 | `lean/PPOmegaAction.diff` | the change to the release |
 | `scripts/cloud_check.sh` | first setup on a fresh Ubuntu 24.04 server: packages, Lean installer, the release's `lean/` folder, `lake update`, Mathlib cache |
