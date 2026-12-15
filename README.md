@@ -98,7 +98,9 @@ paper have no published proof in prose. The Lean proof of Theorem 1 shows that G
 integrals through a third release theorem, also without a prose proof, in place of the explicit integral of the
 paper. Version 2 of the paper (`independence/paper/catalan_G_independence_v2_20261214`) states this, and opens its
 abstract with the dependence on the released theorems; version 3 (`independence/paper/catalan_G_independence_v3_20261214`)
-cites the similar papers and proofs found when publishing. The mathematics is unchanged. Section 6 of the paper gives a second proof of the independence of pi, log 2 and G that
+cites the similar papers and proofs found when publishing. The mathematics is unchanged. Version 4
+(`independence/paper/catalan_G_independence_v4_20261215`, 15 December 2026) adds a proof in prose that G is
+transcendental over the field of periods of 1-motives, assuming three results of the released preprints. Section 6 of the paper gives a second proof of the independence of pi, log 2 and G that
 does not use the release theorem on Dirichlet L-values and assumes instead two hypotheses stated there. The note
 above bounds mu(G) from above with explicit constants; Theorem 1 gives the exact value by a different method,
 without an explicit constant.

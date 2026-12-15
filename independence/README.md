@@ -1,14 +1,21 @@
 # independence: algebraic independence of pi, log 2 and Catalan's constant
 
 Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
-(`independence/paper/catalan_G_independence_v3_20261214.pdf`, version 3; versions 2 and 1 are
-`independence/paper/catalan_G_independence_v2_20261214.pdf` and `independence/paper/catalan_G_independence_20261214.pdf`,
-14 December 2026), archived on Zenodo:
+(`independence/paper/catalan_G_independence_v4_20261215.pdf`, version 4 of 15 December 2026; versions 3, 2 and 1,
+of 14 December 2026, are `independence/paper/catalan_G_independence_v3_20261214.pdf`,
+`independence/paper/catalan_G_independence_v2_20261214.pdf` and `independence/paper/catalan_G_independence_20261214.pdf`),
+archived on Zenodo:
 doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074). Version 2 changes the wording of the
 abstract and the description of the Lean proof of the irrationality exponent. Version 3 adds the similar papers and
 proofs we found when publishing (Lean developments and preprints that derive the transcendence of G or the
 independence of pi, log 2 and G from the same release, and a conditional proof close to Section 6), earlier work
-on G, and the count of the release's preprints. In both, the mathematics and the Lean file are unchanged.
+on G, and the count of the release's preprints. In both, the mathematics and the Lean file are unchanged. Version 4
+is restructured around a proof in prose that G is transcendental over the field of periods of 1-motives (the case
+of the release theorem on Dirichlet L-values that the Lean proof uses), assuming three results of the released
+preprints: the period orbit bound, the construction of motives of paths, checked over number fields, and the
+Mumford-Tate conjecture for 1-motives. The results deduced from the release's formal theorems (mu(G) = 2 and the
+independence of pi, log 2, G and zeta(3)) are stated with their hypotheses; Appendix B describes the Lean proof of
+the theorem on Dirichlet L-values. The Lean file is unchanged.
 
 The paper deduces two results from theorems of OpenAI's release of 12 December 2026
 (<https://github.com/openai/math>), and the deductions were checked inside the Lean formalization of that release:
@@ -64,7 +71,7 @@ OpenAI's `lean/` folder is licensed under the Apache License 2.0; the diff is a 
 
 | Path | Content |
 |---|---|
-| `paper/` | `catalan_G_independence_v3_20261214.tex` and `.pdf` (version 3, current); `catalan_G_independence_v2_20261214.tex` and `.pdf` (version 2); `catalan_G_independence_20261214.tex` and `.pdf` (version 1) |
+| `paper/` | `catalan_G_independence_v4_20261215.tex` and `.pdf` (version 4, current); `catalan_G_independence_v3_20261214.tex` and `.pdf` (version 3); `catalan_G_independence_v2_20261214.tex` and `.pdf` (version 2); `catalan_G_independence_20261214.tex` and `.pdf` (version 1) |
 | `lean/CatalanExponent.lean` | our Lean file (compiled inside the release's `lean/` folder) |
 | `lean/PPOmegaAction.diff` | the change to the release |
 | `scripts/cloud_check.sh` | first setup on a fresh Ubuntu 24.04 server: packages, Lean installer, the release's `lean/` folder, `lake update`, Mathlib cache |
