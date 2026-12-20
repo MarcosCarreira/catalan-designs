@@ -1,7 +1,8 @@
 # independence: algebraic independence of pi, log 2 and Catalan's constant
 
 Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
-(`independence/paper/catalan_G_independence_v4_20261215.pdf`, version 4 of 15 December 2026; versions 3, 2 and 1,
+(`independence/paper/catalan_G_independence_v5_20261220.pdf`, version 5 of 20 December 2026; version 4, of 15 December
+2026, is `independence/paper/catalan_G_independence_v4_20261215.pdf`, and versions 3, 2 and 1,
 of 14 December 2026, are `independence/paper/catalan_G_independence_v3_20261214.pdf`,
 `independence/paper/catalan_G_independence_v2_20261214.pdf` and `independence/paper/catalan_G_independence_20261214.pdf`),
 archived on Zenodo:
@@ -15,7 +16,15 @@ of the release theorem on Dirichlet L-values that the Lean proof uses), assuming
 preprints: the period orbit bound, the construction of motives of paths, checked over number fields, and the
 Mumford-Tate conjecture for 1-motives. The results deduced from the release's formal theorems (mu(G) = 2 and the
 independence of pi, log 2, G and zeta(3)) are stated with their hypotheses; Appendix B describes the Lean proof of
-the theorem on Dirichlet L-values. The Lean file is unchanged.
+the theorem on Dirichlet L-values. The Lean file is unchanged. Version 5 assumes two results of the released
+preprints, the period orbit bound and the Mumford-Tate conjecture for abelian varieties (in version 4, for
+1-motives; the passage to 1-motives now uses published theorems of Bogomolov and Jossen). The comparison of the
+2-adic realization of mixed Tate motives with their Betti realization, assumed in version 4, is proved from a
+theorem of Ayoub and the work of Cisinski and Deglise (Proposition 3.9). The independence of pi, log 2 and G
+(Corollary 1.2) now assumes only the period orbit bound. Version 5 also proves, under the same assumption, that G
+is transcendental over pi and the logarithms of all algebraic numbers (Section 7, with Pohlmann's theorem in place
+of the Mumford-Tate conjecture), gives a complete proof of the suspension step (Appendix C), and records, after
+Theorems A and B, which parts of the cited preprints we read. The Lean file is unchanged.
 
 The paper deduces two results from theorems of OpenAI's release of 12 December 2026
 (<https://github.com/openai/math>), and the deductions were checked inside the Lean formalization of that release:
@@ -71,7 +80,7 @@ OpenAI's `lean/` folder is licensed under the Apache License 2.0; the diff is a 
 
 | Path | Content |
 |---|---|
-| `paper/` | `catalan_G_independence_v4_20261215.tex` and `.pdf` (version 4, current); `catalan_G_independence_v3_20261214.tex` and `.pdf` (version 3); `catalan_G_independence_v2_20261214.tex` and `.pdf` (version 2); `catalan_G_independence_20261214.tex` and `.pdf` (version 1) |
+| `paper/` | `catalan_G_independence_v5_20261220.tex` and `.pdf` (version 5, current); `catalan_G_independence_v4_20261215.tex` and `.pdf` (version 4); `catalan_G_independence_v3_20261214.tex` and `.pdf` (version 3); `catalan_G_independence_v2_20261214.tex` and `.pdf` (version 2); `catalan_G_independence_20261214.tex` and `.pdf` (version 1) |
 | `lean/CatalanExponent.lean` | our Lean file (compiled inside the release's `lean/` folder) |
 | `lean/PPOmegaAction.diff` | the change to the release |
 | `scripts/cloud_check.sh` | first setup on a fresh Ubuntu 24.04 server: packages, Lean installer, the release's `lean/` folder, `lake update`, Mathlib cache |

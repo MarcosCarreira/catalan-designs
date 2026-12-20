@@ -103,7 +103,11 @@ cites the similar papers and proofs found when publishing. The mathematics is un
 transcendental over the field of periods of 1-motives, assuming three results of the released preprints; Proposition 4.13 of version 4 gives a second proof of the independence of pi, log 2 and G that
 does not use the release theorem on Dirichlet L-values and assumes instead two of these results (Theorems A and B of the paper). The note
 above bounds mu(G) from above with explicit constants; the paper's theorem mu(G) = 2 (Theorem 1.3 in version 4) gives the exact value by a different method,
-without an explicit constant.
+without an explicit constant. Version 5 (`independence/paper/catalan_G_independence_v5_20261220`, 20 December 2026)
+assumes two results of the released preprints, the period orbit bound and the Mumford-Tate conjecture for abelian
+varieties (Theorems A and B of version 5); the comparison of realizations assumed in version 4 is proved from a
+theorem of Ayoub and the work of Cisinski and Deglise, so the independence of pi, log 2 and G (Corollary 1.2 of
+version 5) assumes only the period orbit bound.
 
 ## Layout
 
