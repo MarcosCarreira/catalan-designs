@@ -7,14 +7,14 @@ This repository holds the paper *General designs and an irrationality exponent f
 `paper/catalan_design_extension_v2`, and version 1, of 9 October 2026, is `paper/catalan_design_extension`), its
 companion note *Determinant constructions for the Dirichlet beta value at four* (`paper/beta4_determinants`), the
 scripts and run logs behind every computed statement in them, and the verification report on the preprint they
-build on. It also holds the paper *Algebraic independence of pi, log 2 and Catalan's constant* (`independence/`,
-14 December 2026), with its Lean file and the record of the build that checked it.
+build on. It also holds the paper *Algebraic independence of pi, log 2, Catalan's constant and Dirichlet L-values* (`independence/`,
+14 December 2026 - 1 January 2027), with its Lean file and the record of the build that checked it.
 
 Archived on Zenodo (the first DOI of each line resolves to the latest version):
 
 - *General designs and an irrationality exponent for Catalan's constant*: doi:10.5281/zenodo.23326324 (v1: 10.5281/zenodo.23326325; v2: 10.5281/zenodo.23532239; v3: 10.5281/zenodo.24042950)
 - *Determinant constructions for the Dirichlet beta value at four*: doi:10.5281/zenodo.23326646 (v1: 10.5281/zenodo.23326647)
-- *Algebraic independence of pi, log 2 and Catalan's constant*: doi:10.5281/zenodo.25212243 (v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074; v4: 10.5281/zenodo.25260018; v5: 10.5281/zenodo.25458715; folder `independence/`)
+- *Algebraic independence of pi, log 2, Catalan's constant and Dirichlet L-values*: doi:10.5281/zenodo.25212243 (v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074; v4: 10.5281/zenodo.25260018; v5: 10.5281/zenodo.25458715; v6: 10.5281/zenodo.25868163; folder `independence/`)
 
 The preprint is OpenAI, *Catalan's constant is irrational*, 24 September 2026:
 <https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf>.
@@ -107,7 +107,13 @@ without an explicit constant. Version 5 (`independence/paper/catalan_G_independe
 assumes two results of the released preprints, the period orbit bound and the Mumford-Tate conjecture for abelian
 varieties (Theorems A and B of version 5); the comparison of realizations assumed in version 4 is proved from a
 theorem of Ayoub and the work of Cisinski and Deglise, so the independence of pi, log 2 and G (Corollary 1.2 of
-version 5) assumes only the period orbit bound.
+version 5) assumes only the period orbit bound. Version 6 (`independence/paper/catalan_G_independence_v6_20261231`, published
+1 January 2027) extends the method to all non-critical primitive Dirichlet L-values: they are algebraically independent
+over the periods of 1-motives under Theorems A and B (Theorem 1.3, which contains the theorem on G), and, under Theorem A
+alone, over the algebraic numbers together with pi and the logarithms of cyclotomic units (Theorem 1.4; Corollary 1.5
+gives pi, log 2, G and zeta(3)) and over pi and the logarithms of all algebraic numbers (Corollary 8.5). It also
+corrects the proof of Lemma 4.7 (weight-two nonvanishing for the motive of paths from -1 to i), for which version 5
+cited Goncharov's ICM 1994 survey; the new proof uses a nonsplit two-dimensional subquotient.
 
 ## Layout
 
@@ -121,7 +127,7 @@ version 5) assumes only the period orbit bound.
 | `verification/` | the verification report on the preprint and its four scripts (see `verification/README.md`) |
 | `exponent281/` | certification for Section 7 (exponent 280.59): scripts, trial data, reference pairs, results and logs (see `exponent281/README.md`) |
 | `archive/` | `catalan_exponent281.tex` and `.pdf`, a standalone draft of Section 7 (7 November 2026) |
-| `independence/` | the paper on the algebraic independence of pi, log 2 and G (14 December 2026), the Lean file and the build record of its machine-checked results (see `independence/README.md`) |
+| `independence/` | the paper on the algebraic independence of pi, log 2, G and Dirichlet L-values (14 December 2026 - 1 January 2027), the Lean file and the build record of its machine-checked results (see `independence/README.md`) |
 
 ## Scripts of the note
 

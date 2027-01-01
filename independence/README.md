@@ -1,12 +1,14 @@
-# independence: algebraic independence of pi, log 2 and Catalan's constant
+# independence: algebraic independence of pi, log 2, Catalan's constant and Dirichlet L-values
 
-Files for the paper *Algebraic independence of pi, log 2 and Catalan's constant*
-(`independence/paper/catalan_G_independence_v5_20261220.pdf`, version 5 of 20 December 2026; version 4, of 15 December
+Files for the paper *Algebraic independence of pi, log 2, Catalan's constant and Dirichlet L-values*
+(`independence/paper/catalan_G_independence_v6_20261231.pdf`, version 6, dated 31 December 2026 and published on
+1 January 2027; version 5, of 20 December 2026, is `independence/paper/catalan_G_independence_v5_20261220.pdf`;
+version 4, of 15 December
 2026, is `independence/paper/catalan_G_independence_v4_20261215.pdf`, and versions 3, 2 and 1,
 of 14 December 2026, are `independence/paper/catalan_G_independence_v3_20261214.pdf`,
 `independence/paper/catalan_G_independence_v2_20261214.pdf` and `independence/paper/catalan_G_independence_20261214.pdf`),
 archived on Zenodo:
-doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074; v4: 10.5281/zenodo.25260018; v5: 10.5281/zenodo.25458715). Version 2 changes the wording of the
+doi:10.5281/zenodo.25212243 (all versions; v1: 10.5281/zenodo.25212244; v2: 10.5281/zenodo.25217710; v3: 10.5281/zenodo.25218074; v4: 10.5281/zenodo.25260018; v5: 10.5281/zenodo.25458715; v6: 10.5281/zenodo.25868163). Version 2 changes the wording of the
 abstract and the description of the Lean proof of the irrationality exponent. Version 3 adds the similar papers and
 proofs we found when publishing (Lean developments and preprints that derive the transcendence of G or the
 independence of pi, log 2 and G from the same release, and a conditional proof close to Section 6), earlier work
@@ -24,7 +26,13 @@ theorem of Ayoub and the work of Cisinski and Deglise (Proposition 3.9). The ind
 (Corollary 1.2) now assumes only the period orbit bound. Version 5 also proves, under the same assumption, that G
 is transcendental over pi and the logarithms of all algebraic numbers (Section 7, with Pohlmann's theorem in place
 of the Mumford-Tate conjecture), gives a complete proof of the suspension step (Appendix C), and records, after
-Theorems A and B, which parts of the cited preprints we read. The Lean file is unchanged.
+Theorems A and B, which parts of the cited preprints we read. The Lean file is unchanged. Version 6 extends the
+method to all non-critical primitive Dirichlet L-values (new Section 7): algebraic independence over the periods of
+1-motives under Theorems A and B (Theorem 1.3), and under Theorem A alone over the algebraic numbers with pi and the
+logarithms of cyclotomic units (Theorem 1.4, Corollary 1.5) and over pi and the logarithms of all algebraic numbers
+(Corollary 8.5). It also corrects the proof of Lemma 4.7 (weight-two nonvanishing for the motive of paths from -1 to
+i), for which version 5 cited Goncharov's ICM 1994 survey; the new proof uses a nonsplit two-dimensional subquotient.
+The Lean file is unchanged.
 
 The paper deduces two results from theorems of OpenAI's release of 12 December 2026
 (<https://github.com/openai/math>), and the deductions were checked inside the Lean formalization of that release:
